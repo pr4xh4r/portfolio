@@ -73,8 +73,8 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
     const imgDark = new Image();
     imgDark.src = '/avatar_dark.png';
 
-    const imgBlue = new Image();
-    imgBlue.src = '/avatar_blue.png';
+    const imgGreen = new Image();
+    imgGreen.src = '/avatar_green.png';
 
     let loadedCount = 0;
     const onImgLoad = () => {
@@ -85,7 +85,7 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
     };
 
     imgDark.onload = onImgLoad;
-    imgBlue.onload = onImgLoad;
+    imgGreen.onload = onImgLoad;
 
     const size = 320;
     canvas.width = size;
@@ -127,8 +127,8 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
         ctx.closePath();
         ctx.clip();
 
-        // Draw blue avatar into clipped region
-        ctx.drawImage(imgBlue, 0, 0, size, size);
+        // Draw green avatar into clipped region
+        ctx.drawImage(imgGreen, 0, 0, size, size);
         ctx.restore();
 
         // 3. Glowing Laser Crest Line along the wave boundary
@@ -136,22 +136,22 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
           ctx.save();
           const waveAtCenter = waterLevelY + Math.sin(frame * 0.1) * waveAmp;
 
-          // Soft blue bloom glow
+          // Soft green bloom glow
           const grad = ctx.createLinearGradient(0, waveAtCenter - 12, 0, waveAtCenter + 12);
-          grad.addColorStop(0, 'rgba(180, 217, 253, 0)');
-          grad.addColorStop(0.5, 'rgba(180, 217, 253, 0.95)');
-          grad.addColorStop(1, 'rgba(180, 217, 253, 0)');
+          grad.addColorStop(0, 'rgba(112, 230, 39, 0)');
+          grad.addColorStop(0.5, 'rgba(112, 230, 39, 0.95)');
+          grad.addColorStop(1, 'rgba(112, 230, 39, 0)');
 
           ctx.fillStyle = grad;
           ctx.fillRect(0, waveAtCenter - 10, size, 20);
 
-          // Intense core white-blue beam
+          // Intense core white-lime beam
           ctx.fillStyle = '#FAF9F5';
           ctx.fillRect(0, waveAtCenter - 1, size, 2);
           ctx.restore();
         } else if (fillProgress >= 1) {
-          // Fully filled with blue!
-          ctx.drawImage(imgBlue, 0, 0, size, size);
+          // Fully filled with green!
+          ctx.drawImage(imgGreen, 0, 0, size, size);
         }
       }
 
@@ -180,19 +180,19 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
   return (
     <div className="relative group select-none w-full max-w-[280px] sm:max-w-[320px] mx-auto space-y-3">
       {/* 3-Way Mode Selector */}
-      <div className="grid grid-cols-3 gap-1 p-1 bg-[#171715] border border-[#2a2a26] rounded-md font-mono text-[10px]">
+      <div className="grid grid-cols-3 gap-1 p-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-md font-mono text-[10px]">
         <button
           type="button"
           onClick={() => handleSelectMode('blue_surge')}
           className={`flex items-center justify-center gap-1 py-1.5 rounded transition-all ${
             mode === 'blue_surge'
-              ? 'bg-[#B4D9FD] text-[#121211] font-bold shadow-[0_0_12px_rgba(180,217,253,0.4)]'
-              : 'text-[#EDECE8]/60 hover:text-[#EDECE8]'
+              ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-bold shadow-[0_0_12px_var(--accent-glow)]'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-heading)]'
           }`}
           title="Interactive Blue Accent Fill"
         >
           <Zap className="w-3 h-3" />
-          <span>BLUE GLOW</span>
+          <span>GREEN GLOW</span>
         </button>
 
         <button
@@ -200,8 +200,8 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
           onClick={() => handleSelectMode('dark')}
           className={`flex items-center justify-center gap-1 py-1.5 rounded transition-all ${
             mode === 'dark'
-              ? 'bg-[#B4D9FD] text-[#121211] font-bold shadow-sm'
-              : 'text-[#EDECE8]/60 hover:text-[#EDECE8]'
+              ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-bold shadow-sm'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-heading)]'
           }`}
           title="Monochrome Minimalist Style"
         >
@@ -214,8 +214,8 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
           onClick={() => handleSelectMode('real')}
           className={`flex items-center justify-center gap-1 py-1.5 rounded transition-all ${
             mode === 'real'
-              ? 'bg-[#B4D9FD] text-[#121211] font-bold shadow-sm'
-              : 'text-[#EDECE8]/60 hover:text-[#EDECE8]'
+              ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-bold shadow-sm'
+              : 'text-[var(--text-muted)] hover:text-[var(--text-heading)]'
           }`}
           title="Original Camera Photo"
         >
@@ -230,12 +230,12 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
           if (mode === 'blue_surge') triggerBlueSurge();
           else handleSelectMode('blue_surge');
         }}
-        className={`relative aspect-square w-full border-2 rounded-md overflow-hidden bg-[#121211] cursor-pointer transition-all ${
+        className={`relative aspect-square w-full border-2 rounded-md overflow-hidden bg-[var(--bg-elevated)] cursor-pointer transition-all ${
           isSurging
-            ? 'border-[#B4D9FD] shadow-[0_0_30px_rgba(180,217,253,0.6)]'
+            ? 'border-[var(--accent)] shadow-[0_0_30px_var(--accent-glow)]'
             : mode === 'blue_surge' && fillProgress >= 1
-            ? 'border-[#B4D9FD] shadow-[0_4px_24px_rgba(180,217,253,0.3)]'
-            : 'border-[#2a2a26]'
+            ? 'border-[var(--accent)] shadow-[0_4px_24px_var(--accent-glow)]'
+            : 'border-[var(--border-subtle)]'
         }`}
       >
         {/* Real Camera Image (shown only when in real mode) */}
@@ -259,7 +259,7 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
 
         {/* Live HUD Progress Display during the Blue Surge */}
         {mode === 'blue_surge' && isSurging && (
-          <div className="absolute top-2.5 left-2.5 font-mono text-[10px] text-[#121211] bg-[#B4D9FD] px-2 py-0.5 rounded font-bold shadow-md animate-pulse">
+          <div className="absolute top-2.5 left-2.5 font-mono text-[10px] text-[var(--accent-contrast)] bg-[var(--accent)] px-2 py-0.5 rounded font-bold shadow-md animate-pulse">
             ⚡ COLOR FILL: {Math.floor(fillProgress * 100)}%
           </div>
         )}
@@ -271,19 +271,19 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
           <span
             className={`w-2 h-2 rounded-full ${
               isSurging
-                ? 'bg-[#B4D9FD] animate-ping'
+                ? 'bg-[var(--accent)] animate-ping'
                 : mode === 'blue_surge'
-                ? 'bg-[#33FF7D] shadow-[0_0_6px_#33ff7d]'
+                ? 'bg-[var(--status-green)]'
                 : mode === 'dark'
-                ? 'bg-[#B4D9FD]'
-                : 'bg-[#33FF7D]'
+                ? 'bg-[var(--accent)]'
+                : 'bg-[var(--status-green)]'
             }`}
           />
-          <span className="text-[#EDECE8]/70">
+          <span className="text-[var(--text-muted)]">
             {isSurging
               ? 'APPLYING ACCENT...'
               : mode === 'blue_surge'
-              ? 'ICE BLUE [ACTIVE]'
+              ? 'BUILD X GREEN [ACTIVE]'
               : mode === 'dark'
               ? 'MONOCHROME [ACTIVE]'
               : 'CAMERA PHOTO [ACTIVE]'}
@@ -294,7 +294,7 @@ export const PixelGlitchAvatar: React.FC<PixelGlitchAvatarProps> = ({
           <button
             type="button"
             onClick={triggerBlueSurge}
-            className="text-[#B4D9FD] hover:text-white flex items-center gap-1 hover:underline underline-offset-2 transition-colors font-medium"
+            className="text-[var(--accent)] hover:text-[var(--text-heading)] flex items-center gap-1 hover:underline underline-offset-2 transition-colors font-medium"
             title="Replay Color Fill Animation"
           >
             <RotateCcw className="w-3 h-3" />

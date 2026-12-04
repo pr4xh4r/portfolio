@@ -3,140 +3,244 @@ import { Folder, ExternalLink } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { sound } from '../utils/audio';
 import { GithubIcon } from './Icons';
+import { Tilt3D } from './Tilt3D';
 
 export const Projects: React.FC = () => {
   const { projects } = PORTFOLIO_DATA;
   const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [spotlightTab, setSpotlightTab] = useState<'overview' | 'architecture' | 'metrics'>('overview');
 
   const spotlightProject = projects[spotlightIndex] || projects[0];
+  const spotlightName = spotlightProject.title.split(/[—/]/)[0].trim();
 
   return (
-    <section id="projects" className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-left">
-      {/* Section Header with extending horizontal line */}
+    <section id="projects" className="relative py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-left">
+      {/* Section Header */}
       <div className="flex items-center gap-4 mb-10">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAF9F5] flex items-center gap-2 whitespace-nowrap">
-          <span className="text-[#B4D9FD] font-mono">/</span>
-          <span>software</span>
+        <h2 className="text-2xl sm:text-3xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] flex items-baseline gap-3 whitespace-nowrap">
+          <span className="text-[var(--accent)] font-mono text-sm sm:text-base font-semibold">03</span>
+          <span>Software</span>
         </h2>
-        <div className="h-[1px] bg-[#2a2a26] flex-grow max-w-md"></div>
+        <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
       </div>
 
-      {/* Featured Spotlight Card matching Gazi Jarin reference (Screenshot 3 top) */}
-      <div className="mb-12 relative rounded-2xl overflow-hidden bg-[#171715] border border-[#2a2a26] hover:border-[#B4D9FD]/60 shadow-2xl transition-all">
-        {/* Top subtle visual banner */}
-        <div className="relative h-44 sm:h-56 w-full overflow-hidden bg-gradient-to-br from-[#121211] via-[#1a1a18] to-[#121211] flex items-center justify-center border-b border-[#222220]">
-          <div className="absolute inset-0 bg-[radial-gradient(#B4D9FD_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+      {/* Project Spotlight Card */}
+      <div className="mb-10 relative rounded-[3px] overflow-hidden dev-card">
+        <div className="px-4 py-2.5 bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-dim)]">
+          <span className="text-[var(--accent)] font-semibold">
+            Spotlight · <span className="font-mono">{spotlightProject.year}</span>
+          </span>
+          <div className="flex items-center gap-1.5">
+            {(['overview', 'architecture', 'metrics'] as const).map((tab) => {
+              const active = spotlightTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => {
+                    sound.playBlip();
+                    setSpotlightTab(tab);
+                  }}
+                  className={`px-2.5 py-1 rounded-[2px] border text-[11px] capitalize transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] font-semibold'
+                      : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:border-[var(--border-muted)]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+            <span className="ml-2 hidden sm:inline font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[2px] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+              {spotlightProject.status}
+            </span>
+          </div>
+        </div>
 
-          {/* Centered Spotlight Title */}
-          <div className="text-center z-10 px-4 space-y-2">
-            <h3 className="text-3xl sm:text-4xl font-sans font-bold text-[#FAF9F5] tracking-tight">
-              {spotlightProject.title.split('//')[0].trim()}
+        {/* Subtle etched orbital Earth horizon banner */}
+        <div className="relative py-10 sm:py-12 w-full overflow-hidden flex items-center justify-center border-b border-[var(--border-muted)]">
+          <img
+            src="/colosseum_04_earth.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-bottom invert dark:invert-0 opacity-[0.14] dark:opacity-[0.18] select-none"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,var(--bg-surface)_100%)] opacity-85"
+          />
+
+          {/* Centered Spotlight Title & Active Tab Content */}
+          <div className="text-center z-10 px-6 max-w-2xl mx-auto space-y-3">
+            <h3 className="text-2xl sm:text-4xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)]">
+              {spotlightName}
             </h3>
-            <p className="text-xs sm:text-sm text-[#EDECE8]/75 max-w-lg mx-auto font-sans">
-              {spotlightProject.description}
-            </p>
-            <div className="text-[11px] font-mono text-[#B4D9FD] tracking-wider uppercase pt-1">
-              {spotlightProject.tags.slice(0, 4).join(' • ')}
-            </div>
-            <div className="pt-2 flex justify-center items-center gap-3">
+            {spotlightTab === 'overview' && (
+              <>
+                <p className="text-sm text-[var(--text-muted)] max-w-lg mx-auto leading-relaxed">
+                  {spotlightProject.description}
+                </p>
+                <div className="flex flex-wrap justify-center gap-1.5 pt-1">
+                  {spotlightProject.tags.slice(0, 4).map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[11px] px-2 py-0.5 rounded-[2px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+            {spotlightTab === 'architecture' && (
+              <div className="text-left bg-[var(--bg-surface-alpha)] border border-[var(--border-subtle)] rounded-[3px] p-4 space-y-2.5">
+                <p className="text-sm text-[var(--text-body)] leading-relaxed">
+                  {spotlightProject.longDescription}
+                </p>
+                {spotlightProject.highlights && spotlightProject.highlights.length > 0 && (
+                  <ul className="space-y-1.5 pt-2 border-t border-[var(--border-muted)]">
+                    {spotlightProject.highlights.map((item, idx) => (
+                      <li key={idx} className="text-xs sm:text-sm text-[var(--text-muted)] flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-1.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            {spotlightTab === 'metrics' && (
+              <div className="bg-[var(--bg-surface-alpha)] border border-[var(--border-subtle)] rounded-[3px] p-4 space-y-3">
+                <div className="text-sm text-[var(--text-heading)] font-semibold">
+                  Key metrics: <span className="text-[var(--accent)]">{spotlightProject.metrics}</span>
+                </div>
+                <div className="flex flex-wrap justify-center gap-1.5">
+                  {spotlightProject.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-0.5 text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-muted)] rounded-[2px]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="pt-2 flex justify-center items-center gap-2.5">
               <a
                 href={spotlightProject.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#EDECE8]/80 hover:text-[#B4D9FD] transition-colors p-1"
+                className="px-3.5 py-1.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] text-[var(--text-body)] inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
                 title="GitHub Repository"
               >
-                <GithubIcon className="w-5 h-5" />
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>Source</span>
               </a>
               {spotlightProject.demo && (
                 <a
                   href={spotlightProject.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#EDECE8]/80 hover:text-[#B4D9FD] transition-colors p-1"
+                  className="px-3.5 py-1.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] text-[var(--text-body)] inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
                   title="Live Demo"
                 >
-                  <ExternalLink className="w-5 h-5" />
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Live Demo</span>
                 </a>
               )}
             </div>
           </div>
         </div>
 
-        {/* Carousel Pill Indicators */}
-        <div className="flex justify-center items-center gap-2 py-3 bg-[#141412]">
-          {projects.map((_, idx) => (
+        {/* Carousel Indicators */}
+        <div className="flex justify-center items-center gap-2 py-3 bg-[var(--bg-elevated)]">
+          {projects.map((p, idx) => (
             <button
-              key={idx}
+              key={p.id}
               onClick={() => {
                 sound.playBlip(750, 0.03);
                 setSpotlightIndex(idx);
               }}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
+              aria-label={`Switch to ${p.title}`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
                 idx === spotlightIndex
-                  ? 'w-8 bg-[#B4D9FD]'
-                  : 'w-4 bg-[#2a2a26] hover:bg-[#383833]'
+                  ? 'w-6 bg-[var(--accent-fill)]'
+                  : 'w-2 bg-[var(--border-subtle)] hover:bg-[var(--accent)]'
               }`}
-              title={`Switch to project ${idx + 1}`}
             />
           ))}
         </div>
       </div>
 
-      {/* 3-Column Project Cards matching Screenshot 3 bottom */}
+      {/* 3-Column Project Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {projects.map((project) => (
-          <div
+        {projects.map((project, idx) => (
+          <Tilt3D
             key={project.id}
-            className="group flex flex-col justify-between bg-[#171715] hover:bg-[#1c1c1a] border border-[#2a2a26] hover:border-[#B4D9FD]/70 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 shadow-lg"
+            maxTilt={5}
+            scale={1.015}
+            className="rounded-[3px] h-full"
           >
-            <div>
-              {/* Card Header: Folder Icon on Left, Links on Right */}
-              <div className="flex items-center justify-between pb-6">
-                <Folder className="w-9 h-9 text-[#B4D9FD] stroke-[1.5]" />
+            <div className="group h-full flex flex-col justify-between dev-card rounded-[3px] p-5 transition-colors">
+              <div>
+                {/* Card Header */}
+                <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border-muted)]">
+                  <div className="flex items-center gap-2 text-[var(--accent)]">
+                    <Folder className="w-4 h-4 stroke-[1.75]" />
+                    <span className="font-mono text-xs font-semibold">0{idx + 1}</span>
+                  </div>
 
-                <div className="flex items-center gap-3 text-[#EDECE8]/70">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-[#B4D9FD] transition-colors p-1"
-                      title="GitHub"
-                    >
-                      <GithubIcon className="w-4 h-4" />
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-[#B4D9FD] transition-colors p-1"
-                      title="External Link"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-2 text-[var(--text-muted)]">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1 hover:text-[var(--accent)] transition-colors"
+                        title="GitHub"
+                      >
+                        <GithubIcon className="w-4 h-4" />
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1 hover:text-[var(--accent)] transition-colors"
+                        title="External Link"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
+
+                {/* Title */}
+                <h3 className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-heading)] group-hover:text-[var(--accent)] transition-colors mb-2 leading-snug">
+                  {project.title.split(/[—/]/)[0].trim()}
+                </h3>
+
+                {/* Description */}
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed line-clamp-4">
+                  {project.description}
+                </p>
               </div>
 
-              {/* Title */}
-              <h3 className="text-xl font-sans font-bold text-[#FAF9F5] group-hover:text-[#B4D9FD] transition-colors mb-3 leading-snug">
-                {project.title.split('//')[0].trim()}
-              </h3>
-
-              {/* Description */}
-              <p className="text-xs sm:text-sm text-[#EDECE8]/70 font-sans leading-relaxed line-clamp-4">
-                {project.description}
-              </p>
+              {/* Tech Stack Footer */}
+              <div className="pt-4 mt-4 border-t border-[var(--border-muted)] flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono text-[11px] px-2 py-0.5 rounded-[2px] bg-[var(--bg-elevated)] text-[var(--text-dim)] border border-[var(--border-muted)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
-
-            {/* Tech Stack Footer */}
-            <div className="pt-6 font-mono text-[11px] text-[#EDECE8]/50 group-hover:text-[#EDECE8]/70 transition-colors">
-              {project.tags.join(', ')}
-            </div>
-          </div>
+          </Tilt3D>
         ))}
       </div>
     </section>

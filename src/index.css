@@ -1,12 +1,74 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #f4f6f1;
+  --bg-surface: #ffffff;
+  --bg-surface-alpha: rgba(255, 255, 255, 0.94);
+  --bg-elevated: #eaede5;
+  --bg-hover: #e1e6db;
+  --bg-pill: rgba(71, 200, 50, 0.14);
+  --bg-nav: rgba(244, 246, 241, 0.94);
+  --bg-nav-top: rgba(244, 246, 241, 0.84);
+  --border-subtle: #c5d0c1;
+  --border-muted: #d8e1d5;
+  --border-dashed: rgba(15, 23, 18, 0.30);
+  --specular: none;
+  --shadow-card: 0 2px 10px rgba(15, 23, 18, 0.04);
+  --shadow-float: 0 6px 20px rgba(15, 23, 18, 0.08);
+  --text-heading: #0e130e;
+  --text-body: #1b221b;
+  --text-muted: rgba(27, 34, 27, 0.78);
+  --text-dim: rgba(27, 34, 27, 0.56);
+  --accent: #158024;
+  --accent-fill: #70e627;
+  --accent-hover: #47c832;
+  --accent-soft: rgba(112, 230, 39, 0.22);
+  --accent-border: #1ea012;
+  --accent-glow: rgba(71, 200, 50, 0.22);
+  --accent-contrast: #0c0c0b;
+  --status-green: #158024;
+  --grid-dot: rgba(21, 128, 36, 0.14);
+}
+
+.dark {
+  --bg-page: #0c0c0b;
+  --bg-surface: #141513;
+  --bg-surface-alpha: rgba(20, 21, 19, 0.92);
+  --bg-elevated: #1a1c19;
+  --bg-hover: #222520;
+  --bg-pill: rgba(112, 230, 39, 0.12);
+  --bg-nav: rgba(12, 12, 11, 0.92);
+  --bg-nav-top: rgba(12, 12, 11, 0.76);
+  --border-subtle: #272c25;
+  --border-muted: #1e221c;
+  --border-dashed: rgba(235, 240, 232, 0.28);
+  --specular: none;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --text-heading: #f4f7f2;
+  --text-body: #e4e8e1;
+  --text-muted: rgba(228, 232, 225, 0.72);
+  --text-dim: rgba(228, 232, 225, 0.48);
+  --accent: #70e627;
+  --accent-fill: #70e627;
+  --accent-hover: #8df052;
+  --accent-soft: rgba(112, 230, 39, 0.14);
+  --accent-border: rgba(112, 230, 39, 0.42);
+  --accent-glow: rgba(112, 230, 39, 0.20);
+  --accent-contrast: #0c0c0b;
+  --status-green: #47c832;
+  --grid-dot: rgba(112, 230, 39, 0.10);
+}
+
 @theme {
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
   --font-pixel: 'Silkscreen', monospace;
   --font-pixel-head: 'Pixelify Sans', sans-serif;
 
-  /* Pure Dark & Ice Blue Palette */
+  /* Build X Green & Dark Palette */
   --color-warm-950: #0c0c0b;
   --color-warm-900: #121211;
   --color-warm-850: #171715;
@@ -15,11 +77,9 @@
   --color-warm-700: #2a2a26;
   --color-warm-600: #383833;
 
-  /* Single Accent: Ice Blue */
-  --color-ice-blue: #b4d9fd;
-  --color-ice-sky: #9ecbff;
-  --color-ice-bright: #388bfd;
-  --color-ice-mint: #33ff7d;
+  --color-buildx-lime: #70e627;
+  --color-buildx-green: #47c832;
+  --color-buildx-emerald: #1ea012;
 }
 
 /* Custom Scrollbar */
@@ -28,19 +88,19 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #161616;
+  background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a26;
+  background: var(--border-subtle);
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b4d9fd;
+  background: var(--accent);
 }
 
-/* Plain Dark Grey Background */
+/* Plain Dark Grey / Warm Paper Background */
 .plain-dark-bg {
-  background-color: #161616;
+  background-color: var(--bg-page);
 }
 
 /* Typography utilities */
@@ -52,24 +112,50 @@
   font-family: var(--font-pixel);
 }
 
-/* Card & Surface Styling */
-.dev-card {
-  background: rgba(23, 23, 21, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid #2a2a26;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* Card & Surface Styling (ASCII / TUI Boxed) */
+@layer components {
+  .ascii-grid-bg {
+    background-image: radial-gradient(ellipse 80% 50% at 50% 0%, var(--accent-soft), transparent 68%);
+  }
 
-.dev-card:hover {
-  border-color: #b4d9fd;
-  box-shadow: 0 4px 20px -4px rgba(180, 217, 253, 0.15);
-}
+  .dev-card {
+    background: var(--bg-surface-alpha);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+  }
 
-/* Window border styling */
-.window-border {
-  border: 1px solid #2a2a26;
-  background: rgba(23, 23, 21, 0.90);
-  backdrop-filter: blur(12px);
+  .dev-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 22px -6px var(--accent-glow);
+  }
+
+  .ios-glass {
+    background: var(--bg-nav);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-float);
+  }
+
+  .ios-spring {
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.15s ease,
+                border-color 0.15s ease,
+                color 0.15s ease,
+                box-shadow 0.18s ease;
+  }
+
+  /* Window border styling */
+  .window-border {
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-alpha);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-card);
+  }
 }
 
 /* Blinking Terminal Cursor */
@@ -150,6 +236,60 @@
 .marquee-paused .animate-marquee-left,
 .marquee-paused .animate-marquee-right {
   animation-play-state: paused !important;
+}
+
+/* Smooth 3D Depth Scroll-Reveal Choreography */
+.reveal-pending {
+  opacity: 0;
+  transform: perspective(1200px) translate3d(0, 28px, -44px) rotateX(3.5deg);
+  transform-origin: center top;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
+  transform-origin: center top;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Staggered Hero Kinetic Entrance */
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter-left {
+  animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.hero-enter-center {
+  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.hero-enter-right {
+  animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-visible,
+  .hero-enter-left,
+  .hero-enter-center,
+  .hero-enter-right {
+    animation: none;
+    transition: none;
+  }
 }
 
 

@@ -16,72 +16,55 @@ export const About: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-left">
-      {/* Section Header with extending horizontal line */}
+    <section id="about" className="relative py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-left">
+      {/* Section Header */}
       <div className="flex items-center gap-4 mb-10">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAF9F5] flex items-center gap-2 whitespace-nowrap">
-          <span className="text-[#B4D9FD] font-mono">/</span>
-          <span>about me</span>
+        <h2 className="text-2xl sm:text-3xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] flex items-baseline gap-3 whitespace-nowrap">
+          <span className="text-[var(--accent)] font-mono text-sm sm:text-base font-semibold">01</span>
+          <span>About</span>
         </h2>
-        <div className="h-[1px] bg-[#2a2a26] flex-grow max-w-md"></div>
+        <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
       </div>
 
-      {/* Two Column Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
-        {/* Left Column: Text & Skills */}
-        <div className="md:col-span-7 space-y-5 text-sm sm:text-base text-[#EDECE8]/85 font-sans leading-relaxed">
-          <p>
-            I am the founder of{' '}
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1f1f1d] border border-[#B4D9FD]/40 text-[#B4D9FD] font-mono text-xs sm:text-sm font-semibold align-baseline">
-              <img src="/buildx_logo_blue.png" alt="Build X" className="w-3.5 h-3.5 object-contain" />
-              <span>Build x</span>
-            </span>
-            , where I architect intelligence by building AI-native software and autonomous systems that make hardware think. Previously, I've engineered high-throughput event streaming systems and production web platforms.
-          </p>
-
-          <p>
-            My work focuses on the intersection of deep systems, physical computing, and machine intelligence — crafting software that is fast, resilient, and human-friendly.
-          </p>
-
-          <p className="text-xs sm:text-sm text-[#EDECE8]/70 pt-1 font-mono uppercase tracking-wider">
-            Here are some technologies I have been working with:
-          </p>
-
-          {/* 2-Column Tech Grid with triangle bullets */}
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1 font-mono text-xs sm:text-sm">
-            {technologies.map((tech) => (
-              <div key={tech} className="flex items-center gap-2 text-[#EDECE8]/90 group">
-                <span className="text-[#B4D9FD] text-xs transition-transform group-hover:translate-x-0.5">▷</span>
-                <span className="group-hover:text-[#FAF9F5] transition-colors">{tech}</span>
-              </div>
-            ))}
+      {/* Two-Column About Layout */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        {/* Left Column: Concise Bio */}
+        <div className="md:col-span-7 dev-card rounded-[3px] p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div className="space-y-4">
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--text-heading)] leading-snug">
+              Engineer, builder, and founder of <span className="text-[var(--accent)]">Build x</span>.
+            </h3>
+            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+              I&apos;m {profile.name} — a full-stack &amp; systems developer based in India building fast web software, AI-native workflows, and connected hardware. I care about clean architecture, low-latency tooling, and shipping things that work reliably in the real world.
+            </p>
+            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+              Through Build x, I collaborate with engineers and hardware builders turning ambitious software and robotics ideas into working systems.
+            </p>
           </div>
 
-          <p className="pt-2 text-xs sm:text-sm text-[#EDECE8]/70 italic">
-            In my free time, I build hardware cyberdecks, experiment with physical AI, play battle royale games, and document my builds in the public domain.
-          </p>
+          <div className="pt-4 border-t border-[var(--border-muted)] flex items-center justify-between text-xs text-[var(--text-dim)]">
+            <span>{profile.location}</span>
+            <span className="font-mono text-[var(--accent)]">@{profile.handle}</span>
+          </div>
         </div>
 
-        {/* Right Column: Real Photo Card */}
-        <div className="md:col-span-5 flex justify-center md:justify-end">
-          <div className="relative group max-w-xs w-full">
-            {/* Soft decorative backdrop glow */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-[#B4D9FD]/20 to-[#388bfd]/20 rounded-2xl blur-lg opacity-40 group-hover:opacity-75 transition duration-500"></div>
+        {/* Right Column: Core Stack */}
+        <div className="md:col-span-5 dev-card rounded-[3px] p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div className="flex items-center justify-between text-xs text-[var(--accent)] uppercase tracking-wider font-semibold">
+            <span>Core Stack</span>
+            <span className="text-[var(--text-dim)] text-[11px] font-normal">Daily Tools</span>
+          </div>
 
-            {/* Main Photo container */}
-            <div className="relative rounded-2xl overflow-hidden border border-[#2a2a26] group-hover:border-[#B4D9FD]/60 bg-[#171715] shadow-2xl transition-all duration-300 group-hover:-translate-y-2">
-              <img
-                src="/avatar_blue.png"
-                alt={profile.name}
-                className="w-full h-auto object-cover aspect-square contrast-105 group-hover:scale-105 transition-all duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121211]/80 via-transparent to-transparent opacity-50 pointer-events-none"></div>
-
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-[#EDECE8]/80 pointer-events-none">
-                <span className="text-[#B4D9FD]">@{profile.handle}</span>
-                <span>India // Global</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2 text-xs sm:text-sm">
+            {technologies.map((tech) => (
+              <div
+                key={tech}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-[3px] bg-[var(--bg-elevated)] border border-[var(--border-muted)] text-[var(--text-body)] hover:border-[var(--accent)] transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+                <span className="truncate">{tech}</span>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

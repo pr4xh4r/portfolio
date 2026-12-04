@@ -10,20 +10,20 @@ export const Experience: React.FC = () => {
   const activeExp = experience[activeTab] || experience[0];
 
   return (
-    <section id="experience" className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-left">
-      {/* Section Header with extending horizontal line */}
+    <section id="experience" className="relative py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-left">
+      {/* Section Header */}
       <div className="flex items-center gap-4 mb-10">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAF9F5] flex items-center gap-2 whitespace-nowrap">
-          <span className="text-[#B4D9FD] font-mono">/</span>
-          <span>experience</span>
+        <h2 className="text-2xl sm:text-3xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] flex items-baseline gap-3 whitespace-nowrap">
+          <span className="text-[var(--accent)] font-mono text-sm sm:text-base font-semibold">02</span>
+          <span>Experience</span>
         </h2>
-        <div className="h-[1px] bg-[#2a2a26] flex-grow max-w-md"></div>
+        <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
       </div>
 
-      {/* Tabbed Experience Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      {/* Directory Tabs + Detail Panel */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         {/* Left Column: Organization Tabs */}
-        <div className="md:col-span-4 flex md:flex-col overflow-x-auto border-b md:border-b-0 md:border-l border-[#2a2a26]">
+        <div className="md:col-span-4 dev-card rounded-[3px] p-2 flex md:flex-col gap-1 overflow-x-auto">
           {experience.map((exp, idx) => (
             <button
               key={exp.id}
@@ -31,18 +31,30 @@ export const Experience: React.FC = () => {
                 sound.playBlip(680, 0.03);
                 setActiveTab(idx);
               }}
-              className={`px-4 py-3 text-left font-mono text-xs sm:text-sm whitespace-nowrap transition-all border-b-2 md:border-b-0 md:-ml-[2px] md:border-l-2 flex items-center gap-2 ${
+              className={`px-3 py-2.5 text-left text-xs whitespace-nowrap rounded-[3px] transition-colors flex items-center justify-between gap-2 cursor-pointer border-l-2 ${
                 activeTab === idx
-                  ? 'border-[#B4D9FD] text-[#B4D9FD] bg-[#B4D9FD]/10 font-bold'
-                  : 'border-transparent text-[#EDECE8]/60 hover:text-[#EDECE8] hover:bg-[#1c1c1a]'
+                  ? 'border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-semibold'
+                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--bg-hover)]'
               }`}
             >
-              {exp.logo && (
-                <img src={exp.logo} alt="" className="w-3.5 h-3.5 object-contain shrink-0" />
-              )}
-              <span>{exp.organization}</span>
+              <span className="flex items-center gap-2 min-w-0">
+                {exp.logo && (
+                  <img
+                    src={exp.logo}
+                    alt=""
+                    className="w-3.5 h-3.5 object-contain shrink-0"
+                  />
+                )}
+                <span className="truncate">{exp.organization}</span>
+              </span>
               {exp.isFounder && (
-                <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#B4D9FD]/20 text-[#B4D9FD] font-mono uppercase tracking-wider font-semibold">
+                <span
+                  className={`text-[10px] px-1.5 py-0.5 rounded-[2px] font-medium shrink-0 ${
+                    activeTab === idx
+                      ? 'bg-black/20 text-[var(--accent-contrast)]'
+                      : 'bg-[var(--bg-pill)] text-[var(--accent)] border border-[var(--accent-border)]'
+                  }`}
+                >
                   Founder
                 </span>
               )}
@@ -50,51 +62,50 @@ export const Experience: React.FC = () => {
           ))}
         </div>
 
-        {/* Right Column: Experience Details */}
-        <div className="md:col-span-8 space-y-4">
-          <div className="flex items-start gap-4">
+        {/* Right Column: Role Detail */}
+        <div className="md:col-span-8 dev-card rounded-[3px] p-6 space-y-5">
+          <div className="flex items-start gap-4 pb-4 border-b border-[var(--border-muted)]">
             {activeExp.logo && (
-              <div className="w-11 h-11 rounded-lg bg-[#1f1f1d] border border-[#B4D9FD]/30 p-2 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(180,217,253,0.15)] mt-0.5">
+              <div className="w-11 h-11 rounded-[3px] bg-black border border-[var(--accent-border)] p-2 flex items-center justify-center shrink-0 mt-0.5">
                 <img src={activeExp.logo} alt={activeExp.organization} className="w-full h-full object-contain" />
               </div>
             )}
-            <div>
-              <h3 className="text-xl sm:text-2xl font-sans font-bold text-[#FAF9F5] flex items-center gap-2 flex-wrap">
+            <div className="space-y-1">
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--text-heading)] flex items-center gap-2 flex-wrap">
                 <span>{activeExp.role}</span>
-                <span className="text-[#B4D9FD]">@ {activeExp.organization}</span>
-                {activeExp.isFounder && (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full border border-[#B4D9FD] text-[#B4D9FD] font-mono tracking-wider uppercase font-semibold">
-                    ● Flagship Venture
-                  </span>
-                )}
+                <span className="text-[var(--accent)]">@ {activeExp.organization}</span>
               </h3>
-              <div className="flex items-center gap-3 text-xs font-mono text-[#EDECE8]/60 mt-1">
-                <span>{activeExp.period}</span>
-                <span>•</span>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-dim)]">
+                <span className="font-mono">{activeExp.period}</span>
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-[#B4D9FD]" />
+                  <MapPin className="w-3.5 h-3.5 text-[var(--accent)]" />
                   {activeExp.location}
                 </span>
+                {activeExp.isFounder && (
+                  <span className="text-[11px] px-2 py-0.5 rounded-[2px] border border-[var(--accent-border)] bg-[var(--bg-pill)] text-[var(--accent)] font-medium">
+                    Flagship Venture
+                  </span>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Bullet points with right arrow */}
-          <div className="space-y-3 pt-2">
+          {/* Highlights */}
+          <div className="space-y-3">
             {activeExp.highlights.map((highlight, idx) => (
-              <div key={idx} className="flex items-start gap-3 text-sm text-[#EDECE8]/80 font-sans leading-relaxed">
-                <span className="text-[#B4D9FD] text-xs mt-1 shrink-0">▷</span>
+              <div key={idx} className="flex items-start gap-3 text-sm text-[var(--text-body)] leading-relaxed">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2 shrink-0" />
                 <span>{highlight}</span>
               </div>
             ))}
           </div>
 
           {/* Technologies */}
-          <div className="flex flex-wrap gap-2 pt-4 border-t border-[#222220]">
+          <div className="flex flex-wrap gap-2 pt-4 border-t border-[var(--border-muted)]">
             {activeExp.technologies.map((tech) => (
               <span
                 key={tech}
-                className="text-xs font-mono px-2.5 py-1 bg-[#171715] text-[#EDECE8]/75 border border-[#2a2a26] rounded-md"
+                className="font-mono text-[11px] px-2.5 py-0.5 bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)] rounded-[2px]"
               >
                 {tech}
               </span>

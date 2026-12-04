@@ -1,15 +1,13 @@
 import React from 'react';
-import { Mail, ArrowRight } from 'lucide-react';
+import { Mail, ArrowDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { sound } from '../utils/audio';
-import { AsciiSilhouette } from './AsciiSilhouette';
 
 interface HeroProps {
   onWarpTo: (sectionId: string) => void;
-  onOpenTerminal: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onWarpTo, onOpenTerminal }) => {
+export const Hero: React.FC<HeroProps> = ({ onWarpTo }) => {
   const { profile } = PORTFOLIO_DATA;
 
   const handleSayHi = () => {
@@ -18,79 +16,84 @@ export const Hero: React.FC<HeroProps> = ({ onWarpTo, onOpenTerminal }) => {
   };
 
   return (
-    <section id="hero" className="relative min-h-[85vh] flex flex-col justify-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pt-20 pb-12">
-      {/* Top Left Game / Terminal Mode Pill Button */}
-      <div className="flex justify-start mb-6">
-        <button
-          onClick={() => {
-            sound.playTerminalKey();
-            onOpenTerminal();
-          }}
-          className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#2a2a26] hover:border-[#B4D9FD] bg-[#171715]/80 text-[11px] font-mono text-[#EDECE8]/80 hover:text-[#FAF9F5] transition-all shadow-sm"
-          title="Open Dev Terminal / Game Mode"
-        >
-          <span className="w-2 h-2 rounded-full bg-[#B4D9FD] animate-pulse"></span>
-          <span className="tracking-wider uppercase">TERMINAL / GAME MODE</span>
-        </button>
-      </div>
+    <section id="hero" className="relative w-full min-h-[88vh] flex flex-col justify-center overflow-hidden pt-20 pb-10">
+      {/* 3-Column Hero: Left Thesis & Identity | Center Big Image | Right Master Plan & CTAs */}
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-[1520px] w-full mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.76fr_minmax(480px,680px)_0.84fr] gap-6 xl:gap-8 items-center">
+          {/* Left Side: Identity & First-Principles Hook */}
+          <div className="hero-enter-left flex flex-col items-center lg:items-end text-center lg:text-right space-y-5 order-2 lg:order-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[11px] font-medium tracking-wide text-[var(--text-muted)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--status-green)] animate-pulse" />
+              <span>Intelligence × Hardware</span>
+            </div>
 
-      {/* Main Hero Container: Left ASCII Simulation + Right Intro Block */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Side: Interactive 3D ASCII Simulation Container */}
-        <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-1">
-          <div className="relative group">
-            <AsciiSilhouette />
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] leading-[1.05]">
+              hi, <span className="text-[var(--accent)] inline-block">pr4xh4r</span> here.
+              <span className="text-[var(--accent)] ml-1 animate-terminal-blink">█</span>
+            </h1>
+
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[3px] bg-[var(--bg-elevated)] border border-[var(--accent-border)] text-[var(--accent)] text-xs sm:text-sm font-semibold">
+              <img src="/buildx_logo.png" alt="Build X" className="w-4 h-4 object-contain" />
+              <span>Founder at Build x</span>
+            </div>
+
+            <p className="text-sm text-[var(--text-dim)] max-w-xs leading-relaxed">
+              &ldquo;Software shouldn&apos;t stay trapped on screens — it should perceive, reason, and move matter.&rdquo;
+            </p>
           </div>
-        </div>
 
-        {/* Right Side: Intro Block matching Gazi Jarin reference */}
-        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 order-2 lg:order-2">
-          {/* Title: "hi, pr4xh4r here." with blinking cursor */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-bold tracking-tight text-[#FAF9F5] leading-none">
-            hi, <span className="text-[#B4D9FD] inline-block hover:scale-105 transition-transform duration-200">pr4xh4r</span> here.
-            <span className="text-[#B4D9FD] font-light ml-1 animate-terminal-blink">|</span>
-          </h1>
+          {/* Center: Big Transparent Hero Portrait */}
+          <div className="hero-enter-center flex justify-center items-center order-1 lg:order-2">
+            <img
+              src="/hero_avatar.png"
+              alt={profile.name}
+              className="w-[340px] sm:w-[520px] lg:w-full max-w-[680px] h-auto object-contain block select-none drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"
+            />
+          </div>
 
-          {/* Intro Description */}
-          <p className="text-sm sm:text-lg text-[#EDECE8]/80 max-w-xl font-sans leading-relaxed">
-            Software engineer and founder of{' '}
-            <button
-              onClick={() => {
-                sound.playTerminalKey();
-                window.dispatchEvent(new CustomEvent('toggle-avatar-morph'));
-              }}
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1f1f1d] border border-[#B4D9FD]/40 text-[#B4D9FD] font-mono text-xs sm:text-sm font-semibold hover:border-[#B4D9FD] hover:bg-[#B4D9FD]/15 hover:shadow-[0_0_12px_rgba(180,217,253,0.25)] transition-all group align-baseline"
-              title="Click to toggle ASCII simulation morph to Build X!"
-            >
-              <img src="/buildx_logo_blue.png" alt="Build X" className="w-3.5 h-3.5 object-contain group-hover:scale-110 transition-transform" />
-              <span>Build x</span>
-              <span className="text-[10px] text-[#B4D9FD]/60 group-hover:text-[#B4D9FD]">⟳</span>
-            </button>
-            . I architect intelligence by building AI-native software and autonomous systems that make hardware think. Occasionally both happen at the same time.
-          </p>
+          {/* Right Side: Master Plan 3-Pillar Stack & CTAs */}
+          <div className="hero-enter-right flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 order-3 lg:order-3">
+            <div className="dev-card rounded-[3px] p-4 sm:p-5 max-w-md w-full space-y-3.5">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--accent)] uppercase tracking-wider pb-2 border-b border-[var(--border-muted)]">
+                <span>Master Plan</span>
+                <span className="font-mono text-[10px] text-[var(--text-dim)]">3 Pillars</span>
+              </div>
+              <div className="space-y-2.5 text-xs sm:text-sm text-left">
+                <div className="flex items-start gap-2.5 text-[var(--text-body)]">
+                  <span className="font-mono text-[11px] text-[var(--accent)] font-bold shrink-0 mt-0.5">01</span>
+                  <span>AI-Native Cognition — low-latency reasoning &amp; agentic loops</span>
+                </div>
+                <div className="flex items-start gap-2.5 text-[var(--text-body)]">
+                  <span className="font-mono text-[11px] text-[var(--accent)] font-bold shrink-0 mt-0.5">02</span>
+                  <span>Autonomous Hardware — robotics, edge telemetry &amp; physical AI</span>
+                </div>
+                <div className="flex items-start gap-2.5 text-[var(--text-body)]">
+                  <span className="font-mono text-[11px] text-[var(--accent)] font-bold shrink-0 mt-0.5">03</span>
+                  <span>Build X Collective — uniting builders who ship real systems</span>
+                </div>
+              </div>
+            </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-            {/* Say Hi Button (Signature Gazi Pill Style) */}
-            <button
-              onClick={handleSayHi}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded border border-[#B4D9FD] text-[#B4D9FD] hover:bg-[#B4D9FD]/15 hover:-translate-y-0.5 active:translate-y-0 text-sm font-mono font-semibold transition-all shadow-[0_0_15px_rgba(180,217,253,0.15)] hover:shadow-[0_0_25px_rgba(180,217,253,0.3)]"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Say hi!</span>
-            </button>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <button
+                onClick={() => {
+                  sound.playWarp();
+                  onWarpTo('about');
+                }}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-[3px] bg-[var(--accent-fill)] hover:bg-[var(--accent-hover)] border border-[var(--accent-border)] text-[var(--accent-contrast)] text-xs sm:text-sm font-bold tracking-wide transition-all active:translate-y-0.5 cursor-pointer"
+              >
+                <span>About me</span>
+                <ArrowDown className="w-4 h-4" />
+              </button>
 
-            {/* View Work Link */}
-            <button
-              onClick={() => {
-                sound.playWarp();
-                onWarpTo('projects');
-              }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded border border-transparent hover:border-[#2a2a26] text-[#EDECE8]/75 hover:text-[#FAF9F5] text-sm font-mono transition-all"
-            >
-              <span>Explore projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              <button
+                onClick={handleSayHi}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-[3px] border border-[var(--border-subtle)] hover:border-[var(--accent)] bg-[var(--bg-surface)] text-[var(--text-heading)] hover:text-[var(--accent)] text-xs sm:text-sm font-medium tracking-wide transition-all cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Say hello</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

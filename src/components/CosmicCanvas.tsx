@@ -338,7 +338,7 @@ export const CosmicCanvas: React.FC<CosmicCanvasProps> = () => {
       }
 
       // Render each bucket with smooth dual-layer styling
-      // R=123, G=167, B=209 (Muted Slate / Ice Blue)
+      const isDark = document.documentElement.classList.contains('dark');
       for (let b = 0; b < 10; b++) {
         const cellList = buckets[b];
         if (cellList.length === 0) continue;
@@ -346,8 +346,10 @@ export const CosmicCanvas: React.FC<CosmicCanvasProps> = () => {
         const bucketAlpha = (b + 0.5) / 10;
 
         // Layer 1: Outer soft rounded square (23x23, radius 2)
-        const outerAlpha = bucketAlpha * 0.14;
-        ctx.fillStyle = `rgba(123, 167, 209, ${outerAlpha})`;
+        const outerAlpha = bucketAlpha * (isDark ? 0.14 : 0.12);
+        ctx.fillStyle = isDark
+          ? `rgba(30, 160, 18, ${outerAlpha})`
+          : `rgba(21, 128, 36, ${outerAlpha})`;
         ctx.beginPath();
         for (let i = 0; i < cellList.length; i++) {
           const { x, y } = cellList[i];
@@ -356,8 +358,10 @@ export const CosmicCanvas: React.FC<CosmicCanvasProps> = () => {
         ctx.fill();
 
         // Layer 2: Inner core rounded square (17x17, radius 1)
-        const innerAlpha = bucketAlpha * 0.28;
-        ctx.fillStyle = `rgba(158, 203, 255, ${innerAlpha})`;
+        const innerAlpha = bucketAlpha * (isDark ? 0.28 : 0.22);
+        ctx.fillStyle = isDark
+          ? `rgba(112, 230, 39, ${innerAlpha})`
+          : `rgba(71, 200, 50, ${innerAlpha})`;
         ctx.beginPath();
         for (let i = 0; i < cellList.length; i++) {
           const { x, y } = cellList[i];
