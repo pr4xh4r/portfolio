@@ -1,16 +1,25 @@
 export interface Project {
   id: string;
   title: string;
-  category: 'web' | 'ai' | 'systems';
+  categoryLabel: string;
+  access: 'public' | 'private';
+  status: string;
+  year: string;
   description: string;
   longDescription: string;
-  metrics: string;
-  status: 'LIVE' | 'ACTIVE' | 'SHIPPED';
   tags: string[];
-  github: string;
-  demo: string;
-  year: string;
+  github?: string;
+  demo?: string;
   highlights: string[];
+}
+
+export interface HardwareItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  logUrl: string;
 }
 
 export interface SkillItem {
@@ -44,10 +53,10 @@ export const PORTFOLIO_DATA = {
   profile: {
     name: 'pr4xh4r',
     handle: 'pr4xh4r',
-    tagline: 'Founder of Build x',
-    bio: 'Founder of Build x. Architecting intelligence by building AI-native software and autonomous systems that make hardware think.',
-    location: 'India (Remote / Global)',
-    status: 'AVAILABLE FOR NEW ROLES',
+    tagline: 'Physical AI Developer · Founder of Build X',
+    bio: 'Physical AI developer and founder of Build X. Building edge AI pipelines, computer vision systems, and autonomous robotics hardware.',
+    location: 'India (Remote)',
+    status: 'AVAILABLE FOR COLLABORATION',
     github: 'https://github.com/pr4xh4r',
     linkedin: 'https://linkedin.com/in/pr4xh4r',
     twitter: 'https://x.com/pr4xh4r',
@@ -55,256 +64,214 @@ export const PORTFOLIO_DATA = {
   },
 
   telemetry: {
-    yearsExp: '4+ Years',
-    missionsCompleted: '25+ Projects',
-    availability: '99.9% Uptime',
-    latency: 'Fast & Lean',
-    codeUnitsCrafted: '100K+ Lines',
+    yearsExp: '4+',
+    missionsCompleted: '4 Builds',
+    availability: 'Edge AI',
+    latency: 'Pi + MCU',
+    codeUnitsCrafted: 'Hardware + AI',
   },
 
   skills: [
     {
       sector: '01',
-      title: 'Programming Languages',
-      description: 'The core languages I use daily to build apps and systems.',
+      title: 'Languages',
+      description: '',
       skills: [
-        { name: 'TypeScript / JavaScript', level: 95, tier: 'CORE', icon: '⚡', detail: 'Modern web apps, Node.js, Next.js, and strong type safety' },
-        { name: 'Python', level: 90, tier: 'CORE', icon: '🐍', detail: 'Backend APIs, AI workflows, FastAPI, and data scripts' },
-        { name: 'Go (Golang)', level: 82, tier: 'ADVANCED', icon: '🚀', detail: 'Fast microservices and lightweight network tools' },
-        { name: 'SQL & Databases', level: 88, tier: 'CORE', icon: '💾', detail: 'PostgreSQL, database design, and fast queries' },
-        { name: 'Rust', level: 78, tier: 'ADVANCED', icon: '🦀', detail: 'High-performance tools with zero memory bugs' },
-        { name: 'C / C++', level: 75, tier: 'FAMILIAR', icon: '⚙️', detail: 'Algorithms, low-level data structures, and computer science' },
+        { name: 'Python', level: 92, tier: 'CORE', icon: '', detail: '' },
+        { name: 'C / C++', level: 82, tier: 'ADVANCED', icon: '', detail: '' },
+        { name: 'TypeScript / JavaScript', level: 90, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Dart & Flutter', level: 84, tier: 'ADVANCED', icon: '', detail: '' },
+        { name: 'Go', level: 80, tier: 'ADVANCED', icon: '', detail: '' },
+        { name: 'Rust', level: 74, tier: 'FAMILIAR', icon: '', detail: '' },
+        { name: 'SQL', level: 85, tier: 'CORE', icon: '', detail: '' },
       ],
     },
     {
       sector: '02',
-      title: 'Frontend & User Experience',
-      description: 'Creating smooth, responsive websites that feel great on phone and laptop.',
+      title: 'Robotics & Hardware',
+      description: '',
       skills: [
-        { name: 'React & Next.js', level: 96, tier: 'CORE', icon: '⚛️', detail: 'Fast page loads, interactive interfaces, and clean component design' },
-        { name: 'Tailwind CSS', level: 95, tier: 'CORE', icon: '🎨', detail: 'Beautiful layouts, dark mode, responsive styling, and custom animations' },
-        { name: 'Canvas & 2D/3D Visuals', level: 84, tier: 'ADVANCED', icon: '🌌', detail: 'Interactive animations, starfields, charts, and smooth graphics' },
-        { name: 'Mobile Responsiveness', level: 94, tier: 'CORE', icon: '📱', detail: 'Looks perfect on iPhone, Android, tablets, and wide monitors' },
+        { name: 'Raspberry Pi', level: 92, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Arduino', level: 88, tier: 'CORE', icon: '', detail: '' },
+        { name: 'L298N & Motor Control', level: 86, tier: 'CORE', icon: '', detail: '' },
+        { name: 'PID Control', level: 84, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Ultrasonic & NIR / LiDAR', level: 85, tier: 'CORE', icon: '', detail: '' },
+        { name: 'SPI LCDs & GPIO', level: 85, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Blender CAD', level: 80, tier: 'ADVANCED', icon: '', detail: '' },
       ],
     },
     {
       sector: '03',
-      title: 'Backend & Cloud Services',
-      description: 'Solid servers and databases that never crash.',
+      title: 'Vision & Local AI',
+      description: '',
       skills: [
-        { name: 'Node.js & Express', level: 92, tier: 'CORE', icon: '🟢', detail: 'REST APIs, user auth, web sockets, and real-time chat' },
-        { name: 'PostgreSQL & Supabase', level: 88, tier: 'CORE', icon: '🐘', detail: 'Reliable relational storage and instant backend integrations' },
-        { name: 'Redis Caching', level: 85, tier: 'ADVANCED', icon: '⚡', detail: 'Super-fast memory storage to keep apps snappy' },
-        { name: 'Docker & Cloud Hosting', level: 86, tier: 'ADVANCED', icon: '🐳', detail: 'Packaging apps and deploying to Vercel, AWS, and Cloudflare' },
-        { name: 'Git & GitHub Actions', level: 90, tier: 'CORE', icon: '🔄', detail: 'Clean code branches and automatic tests on every push' },
+        { name: 'OpenCV', level: 90, tier: 'CORE', icon: '', detail: '' },
+        { name: 'YOLOv8', level: 86, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Ollama & TinyLlama', level: 86, tier: 'ADVANCED', icon: '', detail: '' },
+        { name: 'ChromaDB RAG', level: 85, tier: 'ADVANCED', icon: '', detail: '' },
+        { name: 'Vosk Offline Speech', level: 82, tier: 'ADVANCED', icon: '', detail: '' },
+        { name: 'OCR & Face Recognition', level: 84, tier: 'ADVANCED', icon: '', detail: '' },
       ],
     },
     {
       sector: '04',
-      title: 'AI & Smart Tools',
-      description: 'Connecting modern AI models to solve real-world tasks.',
+      title: 'Software & Infrastructure',
+      description: '',
       skills: [
-        { name: 'LLM & Gemini API', level: 88, tier: 'CORE', icon: '🤖', detail: 'Building AI agents, smart search, and chat assistants' },
-        { name: 'Vector Search & Embeddings', level: 84, tier: 'ADVANCED', icon: '🔍', detail: 'Helping AI search through private docs and codebases' },
-        { name: 'Prompt Engineering', level: 90, tier: 'CORE', icon: '🧠', detail: 'Getting reliable, structured JSON answers from AI models' },
+        { name: 'React & Next.js', level: 92, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Node.js & Hono', level: 88, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Flask & Socket.IO', level: 88, tier: 'CORE', icon: '', detail: '' },
+        { name: 'PostgreSQL & Drizzle', level: 86, tier: 'CORE', icon: '', detail: '' },
+        { name: 'Redis & BullMQ', level: 85, tier: 'CORE', icon: '', detail: '' },
+        { name: 'MongoDB & SQLite', level: 84, tier: 'CORE', icon: '', detail: '' },
+        { name: 'MQTT & TDLib', level: 84, tier: 'ADVANCED', icon: '', detail: '' },
+        { name: 'Docker & Linux', level: 86, tier: 'CORE', icon: '', detail: '' },
       ],
     },
   ] as SkillCategory[],
 
   projects: [
     {
-      id: 'aethermesh',
-      title: 'AetherMesh — Real-Time Event Bus',
-      category: 'systems',
-      status: 'LIVE',
+      id: 'agyp',
+      title: 'agyp',
+      categoryLabel: 'Cross-Platform CLI',
+      access: 'public',
+      status: 'Open Source',
       year: '2026',
-      metrics: '250K messages/sec · < 3ms response',
-      description: 'A super fast data streaming system that lets apps talk to each other in milliseconds with zero dropped packets.',
-      longDescription: 'Built with Go and WebSockets. Handles thousands of live updates simultaneously with zero drops, cutting server lag by over 60%.',
-      tags: ['Go', 'WebSockets', 'Kafka', 'Redis', 'Docker'],
-      github: 'https://github.com/pr4xh4r/aethermesh',
-      demo: 'https://aethermesh.demo.dev',
+      description:
+        'A zero-dependency CLI and terminal profile manager for Antigravity CLI (agy) on Windows, Linux, and macOS. Keeps multiple Google accounts isolated with encrypted local credentials, tracks rolling quota windows, and lets you switch profiles in one command.',
+      longDescription:
+        'Built purely on the Python 3.8+ standard library with no runtime dependencies. Each profile lives in an isolated directory with OS-protected credentials, live 5-hour/weekly quota checks, and native sh, PowerShell, and batch installers.',
+      tags: ['Python', 'CLI', 'Cross-Platform', 'OAuth Isolation', 'pytest'],
+      github: 'https://github.com/pr4xh4r/agyp',
       highlights: [
-        'Transfers 250,000 real-time events per second across multiple servers.',
-        'Cut server response time down to under 3 milliseconds.',
-        'Runs reliably with automatic reconnection if a network drop occurs.',
+        'Zero external runtime dependencies — runs on Python 3.8+ across Linux, macOS, and Windows.',
+        'Shows rolling 5-hour and weekly quota status per profile before launching a session.',
+        'Isolates tokens and browser sessions per profile so switching accounts never causes conflicts.',
       ],
     },
     {
-      id: 'novamind',
-      title: 'NovaMind — AI Coding Assistant',
-      category: 'ai',
-      status: 'SHIPPED',
+      id: 'cryptocompanion',
+      title: 'CryptoCompanion',
+      categoryLabel: 'Full-Stack SaaS',
+      access: 'private',
+      status: 'Private',
       year: '2026',
-      metrics: '4x faster coding · Automated PR checks',
-      description: 'An AI assistant that reads through your codebase, answers questions, and writes clean code fixes directly.',
-      longDescription: 'Built with TypeScript and modern LLM APIs. Can read entire repositories, spot security vulnerabilities, and propose GitHub pull requests automatically.',
-      tags: ['TypeScript', 'Python', 'Gemini API', 'Vector Search', 'FastAPI'],
-      github: 'https://github.com/pr4xh4r/novamind',
-      demo: 'https://novamind.demo.dev',
+      description:
+        'A crypto portfolio tracker, trading journal, alert system, and research app where users connect read-only exchange APIs—no trading execution and no custody.',
+      longDescription:
+        'Organized as a Bun + Turborepo monorepo with Next.js 16 and Lightweight Charts on the web/admin clients and a Hono API backed by PostgreSQL (Drizzle ORM), Redis/BullMQ background workers, CCXT exchange sync, Better Auth, and Grammy Telegram alerts.',
+      tags: ['Next.js 16', 'TypeScript', 'Hono', 'PostgreSQL + Drizzle', 'Redis + BullMQ', 'CCXT'],
       highlights: [
-        'Understands multi-file projects to give accurate answers with source code links.',
-        'Reduced AI token usage by 40% using smart prompt optimization.',
-        'Includes an automated test runner before submitting any changes.',
+        'Monorepo architecture separating web, admin, API, workers, and shared domain packages.',
+        'Read-only exchange syncing via CCXT with queued background jobs in BullMQ + Redis.',
+        'Includes interactive candlestick charts, trading journal entries, and Telegram alert delivery.',
       ],
     },
     {
-      id: 'chronosdb',
-      title: 'ChronosDB — Lightweight Time-Series DB',
-      category: 'systems',
-      status: 'ACTIVE',
-      year: '2025',
-      metrics: '10x data compression · Zero crashes',
-      description: 'A tiny, lightning-fast database built for storing live sensor readings and time-stamped numbers.',
-      longDescription: 'Written in Rust with zero external dependencies. Compresses data by 10x so you can store millions of data points using almost no memory.',
-      tags: ['Rust', 'Database', 'Systems', 'Compression', 'CLI'],
-      github: 'https://github.com/pr4xh4r/chronosdb',
-      demo: 'https://chronosdb.demo.dev',
+      id: 'filo',
+      title: 'Filo',
+      categoryLabel: 'Mobile Encrypted Vault',
+      access: 'private',
+      status: 'Private',
+      year: '2026',
+      description:
+        'A zero-knowledge encrypted cloud storage and file manager for iOS and Android that stores files in your own Telegram account via MTProto TDLib—with zero developer servers and zero telemetry.',
+      longDescription:
+        'Built with Flutter, Riverpod, and local encrypted SQLite. Encrypts files on-device with chunked AES-256-GCM and Argon2id key derivation wrapped in iOS Keychain / Android Keystore, plus a local 127.0.0.1 loopback proxy for Range-seek media playback.',
+      tags: ['Flutter', 'Dart', 'TDLib MTProto', 'AES-256-GCM', 'Argon2id', 'SQLite'],
       highlights: [
-        '10x smaller file sizes thanks to smart delta-number compression.',
-        'Safe against sudden power cuts with append-only write logs.',
-        'Simple Python and C connections ready out of the box.',
+        'On-device chunked AES-256-GCM encryption with Argon2id key derivation and hardware keystore wrapping.',
+        'Local 127.0.0.1 decrypting HTTP proxy streams video/audio with seek support without writing plaintext to disk.',
+        'Native Android foreground transfer service and encrypted index snapshot recovery across devices.',
       ],
     },
     {
-      id: 'cosmograph',
-      title: 'CosmoGraph — 3D Galaxy Map in Browser',
-      category: 'web',
-      status: 'LIVE',
-      year: '2025',
-      metrics: 'Smooth 60 FPS · 50,000 stars',
-      description: 'An interactive 3D universe visualizer that lets you fly between 50,000 stars directly in your browser.',
-      longDescription: 'Built with React and WebGL. Renders thousands of glowing stars smoothly even on smartphones with touch zoom and pan controls.',
-      tags: ['React', 'Three.js', 'WebGL', 'TypeScript', 'Tailwind CSS'],
-      github: 'https://github.com/pr4xh4r/cosmograph',
-      demo: 'https://cosmograph.demo.dev',
+      id: 'wagr',
+      title: 'Wagr',
+      categoryLabel: 'Multiplayer Mini App',
+      access: 'private',
+      status: 'Private',
+      year: '2026',
+      description:
+        'A real-time 1v1 multiplayer games platform built as a Telegram Mini App—supporting Chess, Ludo, Connect Four, Tic Tac Toe, Rock Paper Scissors, Coin Flip, and Dice Duel.',
+      longDescription:
+        'React 19 + TypeScript frontend paired with a Node.js + Socket.IO server backed by Redis adapter pub/sub and MongoDB. Runs server-side move validation, matchmaking, Telegram initData verification, and Star balance handling behind Docker and Caddy.',
+      tags: ['React 19', 'TypeScript', 'Node.js', 'Socket.IO', 'Redis', 'MongoDB'],
       highlights: [
-        'Smooth 60 FPS animation on desktop and mobile devices.',
-        'Custom pixel graphics style inspired by classic sci-fi games.',
-        'Lightweight download that loads in under 1 second.',
-      ],
-    },
-    {
-      id: 'quantumshield',
-      title: 'QuantumShield — API Security Gateway',
-      category: 'systems',
-      status: 'ACTIVE',
-      year: '2025',
-      metrics: 'Under 1ms overhead · Spam & bot protection',
-      description: 'A fast security layer that guards web apps from spam, bad bots, and DDoS overload before reaching servers.',
-      longDescription: 'Placed in front of backend servers to check authentication tokens and block suspicious traffic before it can slow down your app.',
-      tags: ['Go', 'Redis', 'Security', 'Reverse Proxy', 'Docker'],
-      github: 'https://github.com/pr4xh4r/quantumshield',
-      demo: 'https://quantumshield.demo.dev',
-      highlights: [
-        'Handles 40,000 checks per second with barely 1ms delay.',
-        'Automatic rate-limiter prevents brute-force login attempts.',
-        'Clean dashboard shows blocked traffic in real time.',
-      ],
-    },
-    {
-      id: 'nebulaforge',
-      title: 'NebulaForge — Instant Cloud Functions',
-      category: 'web',
-      status: 'SHIPPED',
-      year: '2024',
-      metrics: 'Under 50ms startup · Instant deploys',
-      description: 'A cloud tool where developers write simple code snippets in the browser and get instant live URLs.',
-      longDescription: 'Full-stack platform with in-browser code editor, instant test execution, and live streaming console logs.',
-      tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Docker', 'WebSockets'],
-      github: 'https://github.com/pr4xh4r/nebulaforge',
-      demo: 'https://nebulaforge.demo.dev',
-      highlights: [
-        'Type your code in the browser and get a working API URL in seconds.',
-        'Live streaming terminal logs so you can see errors right away.',
-        'Automatic rollback if your latest code has syntax bugs.',
+        'Server-authoritative game engines and move validation for Chess (chess.js), Ludo, and board games.',
+        'Horizontal multi-replica Socket.IO scaling using @socket.io/redis-adapter and per-user rate limiting.',
+        'Integrated Telegram Bot + Mini App initData authentication and Star purchase verification.',
       ],
     },
   ] as Project[],
 
   hardware: [
     {
-      id: 'hw-01',
-      title: 'Physical AI Cyberdeck',
-      category: 'Hardware & Edge AI',
-      description: 'A custom portable terminal built with a mechanical keyboard, ultra-wide display, and edge AI coprocessor for local inference.',
-      tags: ['Raspberry Pi 5', 'Mechanical Keypad', 'OLED', 'Python', 'Local LLM'],
-      image: '/photos/a.jpg',
-      logUrl: 'https://github.com/pr4xh4r',
+      id: 'hw-krishimitra',
+      title: 'Krishi Mitra',
+      category: 'Farm Rover',
+      description:
+        'A 30 × 40 cm farm rover we built for Smart India Hackathon (Team Vivant). We modeled the chassis in Blender and mounted a camera, NIR sensor, and LiDAR so it can move between crop rows, spot leaf disease like wheat rust, map infected areas, and spray only the affected plants.',
+      tags: ['Blender CAD', 'NIR + LiDAR', 'Computer Vision', 'Sprayer Arm'],
+      logUrl: 'https://github.com/pr4xh4r/Krishi-Mitra',
     },
     {
-      id: 'hw-02',
-      title: 'Sound-Reactive LED Controller',
-      category: 'Wearables & Microcontrollers',
-      description: 'A wearable real-time audio FFT analyzer and WS2812B addressable LED driver pulsing to live music frequencies.',
-      tags: ['ESP32', 'WS2812B', 'C++', 'FFT Audio', 'I2S Mic'],
-      image: '/photos/b.jpg',
-      logUrl: 'https://github.com/pr4xh4r',
+      id: 'hw-emo',
+      title: 'EMO',
+      category: 'Offline Pi 4 Robot',
+      description:
+        'A Raspberry Pi 4 teaching robot built with cardboard and thermocol that works completely without Wi-Fi. Say "EMO" to ask questions from textbook PDFs (TinyLlama + ChromaDB and Vosk voice), it learns faces with OpenCV, avoids walls with ultrasonic sensors, shows animated eyes on a 128×64 LCD, and responds to Telegram commands.',
+      tags: ['Raspberry Pi 4', 'TinyLlama + ChromaDB', 'Vosk', 'OpenCV', 'ST7565 LCD'],
+      logUrl: 'https://github.com/pr4xh4r/emo',
     },
     {
-      id: 'hw-03',
-      title: 'Autonomous Rover Node',
-      category: 'Robotics & Embedded',
-      description: 'A differential drive mobile platform with ultrasonic navigation and camera stream for environmental mapping.',
-      tags: ['Arduino', 'Motor Drivers', 'OpenCV', 'Sensors'],
-      image: '/photos/c.jpg',
-      logUrl: 'https://github.com/pr4xh4r',
+      id: 'hw-smartcar',
+      title: 'SmartCar',
+      category: 'Pi 3 Robot Car',
+      description:
+        'A 4-wheel Raspberry Pi 3 car driven by an L298N board and a Pi Camera. It follows black lines using PID, stops at red traffic lights, parks itself on green markers, brakes before obstacles, and can be driven from a local Flask hotspot page, a Telegram bot, or an MQTT web panel.',
+      tags: ['Raspberry Pi 3', 'OpenCV + PID', 'L298N', 'Flask + SocketIO', 'MQTT'],
+      logUrl: 'https://github.com/pr4xh4r/SmartCar',
     },
-  ],
+    {
+      id: 'hw-smartpark',
+      title: 'SmartPark AI',
+      category: 'Parking Prototype',
+      description:
+        'A scale parking setup using an Arduino Uno, ultrasonic sensors at each bay, an overhead Pi Camera running YOLOv8 and OpenCV, a 128×64 SPI LCD, status LEDs, and a buzzer. It checks each parking slot using both the camera and distance sensors and sends live slot updates over Socket.IO.',
+      tags: ['YOLOv8', 'Raspberry Pi + Arduino', 'HC-SR04', 'OpenCV + OCR', 'Socket.IO'],
+      logUrl: 'https://github.com/pr4xh4r/SmartParkAI',
+    },
+  ] as HardwareItem[],
 
   experience: [
     {
       id: 'exp-buildx',
       period: '2024 - Present',
-      role: 'Founder & Systems Architect',
+      role: 'Founder & Physical AI Developer',
       organization: 'Build X',
-      location: 'Remote / Global',
+      location: 'India · Remote',
       logo: '/buildx_logo.png',
       isFounder: true,
-      technologies: ['Autonomous AI', 'TypeScript', 'Go', 'Python', 'Edge Hardware', 'Distributed Systems'],
+      technologies: ['Python', 'Raspberry Pi', 'OpenCV', 'YOLOv8', 'Arduino', 'TypeScript'],
       highlights: [
-        'Founded Build X to architect intelligence through AI-native software and autonomous embedded systems.',
-        'Engineered high-throughput real-time pipelines and agentic reasoning loops that bridge software with edge hardware.',
-        'Architected and shipped production-grade distributed architectures with low latency and high reliability.',
+        'Started Build X to bring together people building practical robotics, local AI tools, and hardware projects.',
+        'Built working prototypes combining cameras, local LLMs, ultrasonic sensors, and motor drivers on Raspberry Pi and Arduino.',
+        'Wrote the web dashboards, Flask/Socket.IO servers, and Telegram controls needed to run and test hardware from a laptop or phone.',
       ],
     },
     {
-      id: 'exp-01',
-      period: '2024 - Present',
-      role: 'Full-Stack & Systems Developer',
-      organization: 'Tech Labs & Independent Builder',
-      location: 'Remote',
-      technologies: ['TypeScript', 'Go', 'React', 'Next.js', 'Node.js', 'Docker'],
+      id: 'exp-independent',
+      period: '2022 - Present',
+      role: 'Hardware & Full-Stack Builder',
+      organization: 'Open-Source Hardware & Hackathons',
+      location: 'India',
+      technologies: ['C / C++', 'Python', 'Flask', 'MQTT', 'Socket.IO', 'Linux'],
       highlights: [
-        'Built and deployed high-performance web applications used by thousands of active users.',
-        'Sped up backend API endpoints, cutting load times from 2 seconds down to under 200ms.',
-        'Worked directly with founders and teams to turn ideas into working products quickly.',
-      ],
-    },
-    {
-      id: 'exp-02',
-      period: '2022 - 2024',
-      role: 'Software Engineer',
-      organization: 'Web & Cloud Solutions',
-      location: 'Hybrid',
-      technologies: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'Git'],
-      highlights: [
-        'Built full user interfaces and dashboards from Figma designs with pixel-perfect accuracy.',
-        'Wrote clean database queries and APIs that kept servers fast during high traffic peaks.',
-        'Helped junior developers review code and set up automated testing pipelines.',
-      ],
-    },
-    {
-      id: 'exp-03',
-      period: '2021 - 2022',
-      role: 'Junior Web Developer',
-      organization: 'Digital Studio',
-      location: 'On-site',
-      technologies: ['JavaScript', 'HTML/CSS', 'Python', 'REST APIs'],
-      highlights: [
-        'Created responsive web pages that loaded fast and looked sharp across all device screens.',
-        'Integrated third-party payment gateways, auth systems, and email notifications.',
-        'Wrote clean documentation so the rest of the team could easily maintain the codebase.',
+        'Built Krishi Mitra for Smart India Hackathon (Team Vivant) to detect crop disease and spray only infected plants.',
+        'Put together offline Pi robots (EMO, SmartCar) and the SmartPark AI test bench for live demos and exhibitions.',
+        'Set up headless Linux scripts, systemd startup services, and camera calibration tools so demos boot reliably.',
       ],
     },
   ] as ExperienceItem[],

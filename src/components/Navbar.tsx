@@ -14,8 +14,8 @@ const NAV_ITEMS = [
   { label: 'Home', target: 'hero' },
   { label: 'About', target: 'about' },
   { label: 'Experience', target: 'experience' },
-  { label: 'Software', target: 'projects' },
   { label: 'Hardware', target: 'hardware' },
+  { label: 'Software', target: 'projects' },
   { label: 'Skills', target: 'skills' },
   { label: 'Art', target: 'photos' },
 ];
@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -87,8 +87,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => handleNavClick('hero')}
           className="text-sm sm:text-base font-bold font-mono tracking-tight text-[var(--text-heading)] hover:text-[var(--accent)] transition-colors focus:outline-none flex items-center gap-2.5 group cursor-pointer shrink-0"
         >
-          <div className="w-6 h-6 rounded-[2px] bg-[var(--bg-elevated)] border border-[var(--accent-border)] p-1 flex items-center justify-center group-hover:border-[var(--accent)] transition-colors">
-            <img src="/buildx_logo.png" alt="Build X" className="w-full h-full object-contain" />
+          <div className="w-7 h-7 rounded-full overflow-hidden bg-[var(--bg-elevated)] border border-[var(--accent-border)] flex items-center justify-center group-hover:border-[var(--accent)] transition-colors">
+            <img src="/hero_avatar.png" alt="pr4xh4r" className="w-full h-full object-cover object-top scale-110" />
           </div>
           <span>pr4xh4r</span>
         </button>
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 key={item.target}
                 onClick={() => handleNavClick(item.target)}
-                className={`px-3 py-1.5 rounded-[3px] transition-colors focus:outline-none cursor-pointer ${
+                className={`px-3 py-1.5 rounded-none transition-colors focus:outline-none cursor-pointer ${
                   isActive
                     ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-semibold'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--bg-hover)]'
@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="hidden sm:flex items-center gap-2 text-[var(--text-muted)] shrink-0">
           <a
             href={`mailto:${profile.email}`}
-            className="p-1.5 rounded-[2px] border border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--accent)] transition-colors"
+            className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--accent)] transition-colors"
             title="Email"
           >
             <Mail className="w-4 h-4" />
@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-1.5 rounded-[2px] border border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--accent)] transition-colors"
+            className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--accent)] transition-colors"
             title="GitHub"
           >
             <GithubIcon className="w-4 h-4" />
@@ -137,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-1.5 rounded-[2px] border border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--accent)] transition-colors"
+            className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:text-[var(--accent)] transition-colors"
             title="LinkedIn"
           >
             <LinkedinIcon className="w-4 h-4" />
@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={handleToggleTheme}
-            className="ml-1 px-2.5 py-1 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)] text-[var(--text-heading)] hover:text-[var(--accent)] flex items-center gap-1.5 text-[11px] font-mono transition-colors cursor-pointer"
+            className="ml-1 px-2.5 py-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)] text-[var(--text-heading)] hover:text-[var(--accent)] flex items-center gap-1.5 text-[11px] font-mono transition-colors cursor-pointer"
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
@@ -160,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={handleToggleTheme}
-            className="p-2 rounded-[2px] border border-[var(--border-subtle)] text-[var(--text-heading)] hover:border-[var(--accent)]"
+            className="p-2 rounded-full border border-[var(--border-subtle)] text-[var(--text-heading)] hover:border-[var(--accent)]"
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-[2px] border border-[var(--border-subtle)] text-[var(--text-heading)] hover:border-[var(--accent)]"
+            className="p-2 rounded-none border border-[var(--border-subtle)] text-[var(--text-heading)] hover:border-[var(--accent)]"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -186,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={item.target}
                   onClick={() => handleNavClick(item.target)}
-                  className={`text-left px-3 py-2 rounded-[3px] transition-colors ${
+                  className={`text-left px-3 py-2 rounded-none transition-colors ${
                     isActive
                       ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-semibold'
                       : 'text-[var(--text-body)] hover:bg-[var(--bg-hover)]'
@@ -199,13 +199,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           <div className="flex items-center gap-4 pt-3 border-t border-[var(--border-muted)] text-[var(--text-muted)]">
-            <a href={`mailto:${profile.email}`} className="p-1.5 border border-[var(--border-subtle)] rounded-[2px] hover:text-[var(--accent)]">
+            <a href={`mailto:${profile.email}`} className="p-1.5 border border-[var(--border-subtle)] rounded-none hover:text-[var(--accent)]">
               <Mail className="w-4 h-4" />
             </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="p-1.5 border border-[var(--border-subtle)] rounded-[2px] hover:text-[var(--accent)]">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="p-1.5 border border-[var(--border-subtle)] rounded-none hover:text-[var(--accent)]">
               <GithubIcon className="w-4 h-4" />
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="p-1.5 border border-[var(--border-subtle)] rounded-[2px] hover:text-[var(--accent)]">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="p-1.5 border border-[var(--border-subtle)] rounded-none hover:text-[var(--accent)]">
               <LinkedinIcon className="w-4 h-4" />
             </a>
           </div>

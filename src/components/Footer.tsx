@@ -17,7 +17,7 @@ interface PixelCell {
 }
 
 /**
- * Footer with an interactive 60fps blinking green pixel-matrix animation forming
+ * Footer with an interactive blinking green pixel-matrix animation forming
  * the `pr4xh4r` wordmark, with organic Build X green twinkle and cursor glow.
  */
 export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
@@ -73,8 +73,8 @@ export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Step size scales cleanly from mobile (~5px) to desktop (~10px)
-      cellSize = Math.max(5, Math.min(10, Math.round(width / 155)));
+      // Step size scales cleanly from mobile (~6px) to desktop (~12px) for fast rendering
+      cellSize = Math.max(6, Math.min(12, Math.round(width / 118)));
       const gap = Math.max(1.2, cellSize * 0.18);
 
       // Sample 'pr4xh4r' in Pixelify Sans onto an offscreen canvas
@@ -185,12 +185,17 @@ export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
       }
     };
 
+    let lastFrameTime = 0;
+
     const tick = (now: number) => {
       if (!isVisible) {
         rafId = 0;
         return;
       }
-      drawFrame(now);
+      if (now - lastFrameTime >= 32) {
+        lastFrameTime = now;
+        drawFrame(now);
+      }
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(tick);
       } else {
@@ -273,7 +278,7 @@ export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
         {/* Return to top button */}
         <button
           onClick={scrollToTop}
-          className="px-4 py-2.5 bg-[var(--bg-elevated)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] border border-[var(--border-subtle)] text-[var(--text-body)] text-xs font-medium flex items-center gap-2 rounded-[3px] transition-colors cursor-pointer tracking-wide"
+          className="px-4 py-2.5 bg-[var(--bg-elevated)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] border border-[var(--border-subtle)] text-[var(--text-body)] text-xs font-medium flex items-center gap-2 rounded-none transition-colors cursor-pointer tracking-wide"
           title="Return to Top"
         >
           <span>Back to top</span>

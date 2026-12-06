@@ -78,8 +78,8 @@ export function App() {
         hidden={isPhotoOpen}
       />
 
-      {/* Sticky Scroll Chapter & Altitude Rail */}
-      <MissionRail onWarpTo={handleWarpTo} />
+      {/* Sticky Top Scroll Progress Hairline */}
+      <MissionRail />
 
       {/* Main Content Stream */}
       <main ref={mainRef} className="relative z-10 flex flex-col space-y-14 sm:space-y-20 pt-16">
@@ -87,8 +87,8 @@ export function App() {
         <StatsBanner />
         <About />
         <Experience />
-        <Projects />
         <Hardware />
+        <Projects />
         <SkillsArsenal />
         <PhotoMarquee onModalOpenChange={setIsPhotoOpen} />
         <Contact />

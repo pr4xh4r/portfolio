@@ -13,9 +13,8 @@ export const Experience: React.FC = () => {
     <section id="experience" className="relative py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-left">
       {/* Section Header */}
       <div className="flex items-center gap-4 mb-10">
-        <h2 className="text-2xl sm:text-3xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] flex items-baseline gap-3 whitespace-nowrap">
-          <span className="text-[var(--accent)] font-mono text-sm sm:text-base font-semibold">02</span>
-          <span>Experience</span>
+        <h2 className="text-2xl sm:text-3xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] whitespace-nowrap">
+          Experience
         </h2>
         <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
       </div>
@@ -23,7 +22,7 @@ export const Experience: React.FC = () => {
       {/* Directory Tabs + Detail Panel */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         {/* Left Column: Organization Tabs */}
-        <div className="md:col-span-4 dev-card rounded-[3px] p-2 flex md:flex-col gap-1 overflow-x-auto">
+        <div className="md:col-span-4 dev-card rounded-none p-2 flex md:flex-col gap-1 overflow-x-auto">
           {experience.map((exp, idx) => (
             <button
               key={exp.id}
@@ -31,7 +30,7 @@ export const Experience: React.FC = () => {
                 sound.playBlip(680, 0.03);
                 setActiveTab(idx);
               }}
-              className={`px-3 py-2.5 text-left text-xs whitespace-nowrap rounded-[3px] transition-colors flex items-center justify-between gap-2 cursor-pointer border-l-2 ${
+              className={`px-3 py-2.5 text-left text-xs whitespace-nowrap rounded-none transition-colors flex items-center justify-between gap-2 cursor-pointer border-l-2 ${
                 activeTab === idx
                   ? 'border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-semibold'
                   : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--bg-hover)]'
@@ -49,7 +48,7 @@ export const Experience: React.FC = () => {
               </span>
               {exp.isFounder && (
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-[2px] font-medium shrink-0 ${
+                  className={`text-[10px] px-1.5 py-0.5 rounded-none font-medium shrink-0 ${
                     activeTab === idx
                       ? 'bg-black/20 text-[var(--accent-contrast)]'
                       : 'bg-[var(--bg-pill)] text-[var(--accent)] border border-[var(--accent-border)]'
@@ -63,10 +62,10 @@ export const Experience: React.FC = () => {
         </div>
 
         {/* Right Column: Role Detail */}
-        <div className="md:col-span-8 dev-card rounded-[3px] p-6 space-y-5">
+        <div className="md:col-span-8 dev-card rounded-none p-6 space-y-5">
           <div className="flex items-start gap-4 pb-4 border-b border-[var(--border-muted)]">
             {activeExp.logo && (
-              <div className="w-11 h-11 rounded-[3px] bg-black border border-[var(--accent-border)] p-2 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-11 h-11 rounded-none bg-black border border-[var(--accent-border)] p-2 flex items-center justify-center shrink-0 mt-0.5">
                 <img src={activeExp.logo} alt={activeExp.organization} className="w-full h-full object-contain" />
               </div>
             )}
@@ -82,7 +81,7 @@ export const Experience: React.FC = () => {
                   {activeExp.location}
                 </span>
                 {activeExp.isFounder && (
-                  <span className="text-[11px] px-2 py-0.5 rounded-[2px] border border-[var(--accent-border)] bg-[var(--bg-pill)] text-[var(--accent)] font-medium">
+                  <span className="text-[11px] px-2 py-0.5 rounded-none border border-[var(--accent-border)] bg-[var(--bg-pill)] text-[var(--accent)] font-medium">
                     Flagship Venture
                   </span>
                 )}
@@ -105,7 +104,7 @@ export const Experience: React.FC = () => {
             {activeExp.technologies.map((tech) => (
               <span
                 key={tech}
-                className="font-mono text-[11px] px-2.5 py-0.5 bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)] rounded-[2px]"
+                className="font-mono text-[11px] px-2.5 py-0.5 bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)] rounded-none"
               >
                 {tech}
               </span>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 interface PhotoItem {
@@ -35,20 +35,14 @@ const ALL_PHOTOS: PhotoItem[] = [
   { id: 'z', src: '/photos/z.jpg' },
 ];
 
-const ROW_1 = ALL_PHOTOS.slice(0, 13);
-const ROW_2 = ALL_PHOTOS.slice(13);
-
 interface PhotoMarqueeProps {
   onModalOpenChange?: (isOpen: boolean) => void;
 }
 
 export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [viewMode, setViewMode] = useState<'grid' | 'marquee'>('grid');
   const [showAllGrid, setShowAllGrid] = useState(false);
 
-  const baseDurationRow1 = 55;
-  const baseDurationRow2 = 60;
   const gridPhotos = showAllGrid ? ALL_PHOTOS : ALL_PHOTOS.slice(0, 16);
 
   const handleOpenPhoto = (photoId: string) => {
@@ -114,142 +108,37 @@ export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange })
     </div>
   );
 
-  const renderMarqueeCard = (photo: PhotoItem, uniqueKey: string) => (
-    <div
-      key={uniqueKey}
-      onClick={() => handleOpenPhoto(photo.id)}
-      className="group relative w-44 sm:w-56 lg:w-64 h-60 sm:h-72 lg:h-80 shrink-0 rounded-[2px] overflow-hidden border border-[var(--border-subtle)] hover:border-[var(--accent)] bg-[var(--bg-surface)] cursor-pointer transition-all duration-300 hover:shadow-[0_8px_28px_var(--accent-glow)] select-none"
-    >
-      <img
-        src={photo.src}
-        alt="Portfolio capture"
-        loading="lazy"
-        decoding="async"
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-      />
-
-      {/* Subtle hover expand icon */}
-      <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-        <div className="px-3 py-1.5 rounded-[3px] bg-black/80 border border-[#70e627]/60 text-[#70e627] text-xs font-medium flex items-center gap-1.5 shadow-lg">
-          <Maximize2 className="w-3.5 h-3.5" />
-          <span>View</span>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <section id="photos" className="relative py-12 sm:py-16 w-full overflow-hidden">
-      
-      {/* Section Header + View Mode Switcher */}
+      {/* Section Header */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-left">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4 flex-1 min-w-[240px]">
-            <h2 className="text-2xl sm:text-3xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] flex items-baseline gap-3 whitespace-nowrap">
-              <span className="text-[var(--accent)] font-mono text-sm sm:text-base font-semibold">06</span>
-              <span>Art &amp; Snapshots</span>
-            </h2>
-            <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-xs">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playBlip(680, 0.03);
-                setViewMode('grid');
-              }}
-              className={`px-3 py-1 rounded-[3px] border transition-colors cursor-pointer ${
-                viewMode === 'grid'
-                  ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] border-[var(--accent-border)] font-semibold'
-                  : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--accent)]'
-              }`}
-            >
-              Grid
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playBlip(680, 0.03);
-                setViewMode('marquee');
-              }}
-              className={`px-3 py-1 rounded-[3px] border transition-colors cursor-pointer ${
-                viewMode === 'marquee'
-                  ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] border-[var(--accent-border)] font-semibold'
-                  : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--accent)]'
-              }`}
-            >
-              Marquee
-            </button>
-          </div>
+        <div className="flex items-center gap-4">
+          <h2 className="text-2xl sm:text-3xl font-pixel-head font-bold tracking-tight text-[var(--text-heading)] whitespace-nowrap">
+            Art &amp; Snapshots
+          </h2>
+          <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
         </div>
       </div>
 
-      {viewMode === 'grid' ? (
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="p-2 bg-[#0c0c0b] border border-[var(--border-subtle)] rounded-[3px] grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-            {gridPhotos.map((photo) => renderGridCard(photo))}
-          </div>
-
-          <div className="flex items-center justify-end text-xs text-[var(--text-dim)]">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playBlip(620, 0.03);
-                setShowAllGrid(!showAllGrid);
-              }}
-              className="px-3 py-1.5 rounded-[3px] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--accent)] font-medium cursor-pointer transition-colors"
-            >
-              {showAllGrid ? 'Show 16' : `Show all ${ALL_PHOTOS.length}`}
-            </button>
-          </div>
+      {/* Grid Gallery */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="p-2 bg-[#0c0c0b] border border-[var(--border-subtle)] rounded-[3px] grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+          {gridPhotos.map((photo) => renderGridCard(photo))}
         </div>
-      ) : (
-        /* Marquee Wrapper with Smooth Gradient Masks */
-        <div className="relative w-full overflow-hidden space-y-4">
-          
-          {/* Left & Right Smooth Edge Fade Masks */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 lg:w-48 bg-gradient-to-r from-[var(--bg-page)] via-[var(--bg-page)]/90 to-transparent z-20" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 lg:w-48 bg-gradient-to-l from-[var(--bg-page)] via-[var(--bg-page)]/90 to-transparent z-20" />
 
-          {/* ROW 1: Scrolling Left */}
-          <div className="flex overflow-hidden select-none marquee-row">
-            <div
-              className="flex shrink-0 gap-4 pr-4 animate-marquee-left"
-              style={{ animationDuration: `${baseDurationRow1}s` }}
-            >
-              {ROW_1.concat(ROW_1).map((photo, i) => renderMarqueeCard(photo, `r1-t1-${photo.id}-${i}`))}
-            </div>
-
-            <div
-              className="flex shrink-0 gap-4 pr-4 animate-marquee-left"
-              style={{ animationDuration: `${baseDurationRow1}s` }}
-              aria-hidden="true"
-            >
-              {ROW_1.concat(ROW_1).map((photo, i) => renderMarqueeCard(photo, `r1-t2-${photo.id}-${i}`))}
-            </div>
-          </div>
-
-          {/* ROW 2: Scrolling Right */}
-          <div className="flex overflow-hidden select-none marquee-row">
-            <div
-              className="flex shrink-0 gap-4 pr-4 animate-marquee-right"
-              style={{ animationDuration: `${baseDurationRow2}s` }}
-            >
-              {ROW_2.concat(ROW_2).map((photo, i) => renderMarqueeCard(photo, `r2-t1-${photo.id}-${i}`))}
-            </div>
-
-            <div
-              className="flex shrink-0 gap-4 pr-4 animate-marquee-right"
-              style={{ animationDuration: `${baseDurationRow2}s` }}
-              aria-hidden="true"
-            >
-              {ROW_2.concat(ROW_2).map((photo, i) => renderMarqueeCard(photo, `r2-t2-${photo.id}-${i}`))}
-            </div>
-          </div>
-
+        <div className="flex items-center justify-end text-xs text-[var(--text-dim)]">
+          <button
+            type="button"
+            onClick={() => {
+              sound.playBlip(620, 0.03);
+              setShowAllGrid(!showAllGrid);
+            }}
+            className="px-3 py-1.5 rounded-[3px] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--accent)] font-medium cursor-pointer transition-colors"
+          >
+            {showAllGrid ? 'Show 16' : `Show all ${ALL_PHOTOS.length}`}
+          </button>
         </div>
-      )}
+      </div>
 
 
 

@@ -1,7 +1,23 @@
 // Web Audio API procedural sound synthesizer (Zero external MP3s, instant load, 0 network overhead)
 class SoundFX {
   private ctx: AudioContext | null = null;
-  public enabled: boolean = false;
+  public enabled: boolean = true;
+
+  public async unlock(): Promise<boolean> {
+    try {
+      this.initCtx();
+      if (this.ctx && this.ctx.state === 'suspended') {
+        await this.ctx.resume();
+      }
+      return this.ctx?.state === 'running';
+    } catch {
+      return false;
+    }
+  }
+
+  public isRunning(): boolean {
+    return this.ctx?.state === 'running';
+  }
 
   private initCtx() {
     if (!this.ctx && typeof window !== 'undefined') {
@@ -110,23 +126,25 @@ class SoundFX {
     if (!this.enabled) return;
     try {
       this.initCtx();
-      if (!this.ctx) return;
+      if (!this.ctx || this.ctx.state !== 'running') return;
 
+      const now = this.ctx.currentTime;
+
+      // Crisp mechanical key-click transient + low thock
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
-
       osc.type = 'triangle';
-      const baseFreq = 300 + Math.random() * 200;
-      osc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
+      osc.frequency.setValueAtTime(640 + Math.random() * 260, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.04);
 
-      gain.gain.setValueAtTime(0.02, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.03);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
 
       osc.connect(gain);
       gain.connect(this.ctx.destination);
 
-      osc.start();
-      osc.stop(this.ctx.currentTime + 0.03);
+      osc.start(now);
+      osc.stop(now + 0.045);
     } catch {
       // Audio fallback silent
     }
