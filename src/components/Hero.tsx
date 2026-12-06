@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mail, ArrowDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { sound } from '../utils/audio';
+import { assetUrl } from '../utils/assetUrl';
 
 interface HeroProps {
   onWarpTo: (sectionId: string) => void;
@@ -90,7 +91,7 @@ export const Hero: React.FC<HeroProps> = ({ onWarpTo }) => {
           {/* Top Center: Big Transparent Hero Portrait */}
           <div className="hero-enter-center flex justify-center items-center w-full">
             <img
-              src="/hero_avatar.png"
+              src={assetUrl('/hero_avatar.png')}
               alt={profile.name}
               className="w-[350px] max-w-full sm:w-[505px] md:w-[595px] lg:w-[640px] xl:w-[704px] h-auto object-contain block select-none drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"
             />
@@ -117,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({ onWarpTo }) => {
               </h1>
 
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-none bg-[var(--bg-elevated)] border border-[var(--accent-border)] text-[var(--accent)] text-xs font-semibold">
-                <img src="/buildx_logo.png" alt="Build X" className="w-3.5 h-3.5 object-contain" />
+                <img src={assetUrl('/buildx_logo.png')} alt="Build X" className="w-3.5 h-3.5 object-contain" />
                 <span>Founder at Build X</span>
               </div>
 

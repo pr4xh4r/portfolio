@@ -4,6 +4,7 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { sound } from '../utils/audio';
 import { useTheme } from '../context/theme';
 import { GithubIcon, LinkedinIcon } from './Icons';
+import { assetUrl } from '../utils/assetUrl';
 
 interface NavbarProps {
   onWarpTo: (sectionId: string) => void;
@@ -88,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="text-sm sm:text-base font-bold font-mono tracking-tight text-[var(--text-heading)] hover:text-[var(--accent)] transition-colors focus:outline-none flex items-center gap-2.5 group cursor-pointer shrink-0"
         >
           <div className="w-7 h-7 rounded-full overflow-hidden bg-[var(--bg-elevated)] border border-[var(--accent-border)] flex items-center justify-center group-hover:border-[var(--accent)] transition-colors">
-            <img src="/hero_avatar.png" alt="pr4xh4r" className="w-full h-full object-cover object-top scale-110" />
+            <img src={assetUrl('/hero_avatar.png')} alt="pr4xh4r" className="w-full h-full object-cover object-top scale-110" />
           </div>
           <span>pr4xh4r</span>
         </button>

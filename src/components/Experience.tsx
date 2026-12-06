@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { sound } from '../utils/audio';
+import { assetUrl } from '../utils/assetUrl';
 
 export const Experience: React.FC = () => {
   const { experience } = PORTFOLIO_DATA;
@@ -39,7 +40,7 @@ export const Experience: React.FC = () => {
               <span className="flex items-center gap-2 min-w-0">
                 {exp.logo && (
                   <img
-                    src={exp.logo}
+                    src={assetUrl(exp.logo)}
                     alt=""
                     className="w-3.5 h-3.5 object-contain shrink-0"
                   />
@@ -66,7 +67,7 @@ export const Experience: React.FC = () => {
           <div className="flex items-start gap-4 pb-4 border-b border-[var(--border-muted)]">
             {activeExp.logo && (
               <div className="w-11 h-11 rounded-none bg-black border border-[var(--accent-border)] p-2 flex items-center justify-center shrink-0 mt-0.5">
-                <img src={activeExp.logo} alt={activeExp.organization} className="w-full h-full object-contain" />
+                <img src={assetUrl(activeExp.logo)} alt={activeExp.organization} className="w-full h-full object-contain" />
               </div>
             )}
             <div className="space-y-1">

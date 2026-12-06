@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { sound } from '../utils/audio';
+import { assetUrl } from '../utils/assetUrl';
 
 interface PhotoItem {
   id: string;
@@ -93,7 +94,7 @@ export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange })
       className="group relative aspect-[4/3] overflow-hidden bg-[#141513] cursor-pointer select-none"
     >
       <img
-        src={photo.src}
+        src={assetUrl(photo.src)}
         alt={`Snapshot ${photo.id.toUpperCase()}`}
         loading="lazy"
         decoding="async"
@@ -172,7 +173,7 @@ export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange })
             {/* Image Stage */}
             <div className="relative flex items-center justify-center w-full max-h-[75vh] overflow-hidden rounded-[2px] border border-[#272c25] bg-[#0c0c0b]">
               <img
-                src={ALL_PHOTOS[selectedIndex].src}
+                src={assetUrl(ALL_PHOTOS[selectedIndex].src)}
                 alt="Enlarged view"
                 className="max-h-[75vh] max-w-full w-auto object-contain select-none"
               />

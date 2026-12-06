@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface StoryChapter {
   id: string;
@@ -197,21 +198,21 @@ export const ScrollBackdrop: React.FC = () => {
             {ch.id === 'crypto-ai-robot' ? (
               <div className="relative w-full h-full flex items-center justify-center">
                 <img
-                  src="/colosseum_02_robot.png"
+                  src={assetUrl('/colosseum_02_robot.png')}
                   alt=""
                   loading="eager"
                   decoding="async"
                   className="absolute left-0 md:left-2 top-1/2 -translate-y-1/2 w-[125px] sm:w-[190px] md:w-[240px] lg:w-[285px] xl:w-[325px] h-auto object-contain object-left invert dark:invert-0"
                 />
                 <img
-                  src="/colosseum_02_network.png"
+                  src={assetUrl('/colosseum_02_network.png')}
                   alt=""
                   loading="eager"
                   decoding="async"
                   className="w-[40%] sm:w-[36%] md:w-[32%] max-w-[440px] h-auto object-contain object-center opacity-50 invert dark:invert-0"
                 />
                 <img
-                  src="/colosseum_02_crypto.png"
+                  src={assetUrl('/colosseum_02_crypto.png')}
                   alt=""
                   loading="eager"
                   decoding="async"
@@ -220,7 +221,7 @@ export const ScrollBackdrop: React.FC = () => {
               </div>
             ) : (
               <img
-                src={ch.src}
+                src={assetUrl(ch.src)}
                 alt=""
                 loading={idx <= 1 ? 'eager' : 'lazy'}
                 decoding="async"

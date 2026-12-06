@@ -1,4 +1,5 @@
 import React from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ProjectLogoAsset {
   src: string;
@@ -43,7 +44,7 @@ export const ProjectLogo: React.FC<ProjectLogoProps> = ({ id, className = 'w-ful
 
   return (
     <img
-      src={asset.src}
+      src={assetUrl(asset.src)}
       alt={asset.alt}
       loading="lazy"
       decoding="async"

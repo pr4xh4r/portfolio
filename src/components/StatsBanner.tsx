@@ -5,6 +5,7 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { ProjectLogo } from './ProjectLogos';
 import { PixelBorder } from './PixelBorder';
 import { sound } from '../utils/audio';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ArchCardItem {
   id: string;
@@ -129,7 +130,7 @@ export const StatsBanner: React.FC = () => {
                   </div>
                 ) : (
                   <img
-                    src={arch.image}
+                    src={arch.image ? assetUrl(arch.image) : undefined}
                     alt={arch.alt}
                     loading="lazy"
                     className={`max-h-full max-w-full w-auto object-contain ${
