@@ -12,6 +12,7 @@
   --bg-nav: rgba(255, 255, 255, 0.92);
   --bg-nav-top: rgba(255, 255, 255, 0.85);
   --border-subtle: rgba(0, 0, 0, 0.11);
+  --border-strong: rgba(0, 0, 0, 0.28);
   --border-muted: rgba(0, 0, 0, 0.07);
   --border-dashed: rgba(0, 0, 0, 0.28);
   --specular: none;
@@ -50,6 +51,7 @@
   --bg-nav: rgba(0, 0, 0, 0.92);
   --bg-nav-top: rgba(0, 0, 0, 0.80);
   --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.24);
   --border-muted: rgba(255, 255, 255, 0.08);
   --border-dashed: rgba(255, 255, 255, 0.24);
   --specular: none;
@@ -119,6 +121,71 @@
   background-color: var(--bg-page);
 }
 
+/* Lightweight bottom seam fades so animated Hero, Contact & Footer worlds stay vivid */
+.hero-nature-veil {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 74%,
+    var(--bg-page) 100%
+  );
+}
+
+.dark .hero-nature-veil {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 74%,
+    var(--bg-page) 100%
+  );
+}
+
+/* Softens bright Mars sky slightly in Dark Mode while keeping dunes crisp */
+.dark .hero-world-mars {
+  filter: brightness(0.88) saturate(0.96);
+}
+
+/* Keeps Moon/Universe cosmic skies crisp in Light Mode */
+html:not(.dark) .hero-world-cosmic {
+  filter: contrast(1.03);
+}
+
+.footer-nature-veil {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(10, 24, 16, 0.08) 60%,
+    rgba(6, 16, 10, 0.24) 100%
+  );
+}
+
+.dark .footer-nature-veil {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.14) 60%,
+    rgba(0, 0, 0, 0.34) 100%
+  );
+}
+
+.contact-card-nature-veil {
+  background: linear-gradient(
+    110deg,
+    rgba(250, 250, 250, 0.36) 0%,
+    rgba(250, 250, 250, 0.62) 48%,
+    rgba(250, 250, 250, 0.86) 100%
+  );
+}
+
+.dark .contact-card-nature-veil {
+  background: linear-gradient(
+    110deg,
+    rgba(10, 10, 12, 0.26) 0%,
+    rgba(10, 10, 12, 0.56) 48%,
+    rgba(10, 10, 12, 0.82) 100%
+  );
+}
+
 /* Typography utilities */
 .font-pixel-head {
   font-family: var(--font-pixel-head);
@@ -147,6 +214,26 @@
   .dev-card:hover {
     border-color: var(--accent);
     box-shadow: 0 6px 20px -6px var(--accent-glow);
+  }
+
+  .cred-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.18s ease,
+                background-color 0.18s ease;
+  }
+
+  .cred-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 12px 26px -18px rgba(10, 10, 12, 0.22);
+  }
+
+  .dark .cred-card-hover:hover {
+    background: #0e0e11;
+    border-color: #3f3f46;
+    box-shadow: none;
   }
 
   .ios-glass {
@@ -276,10 +363,74 @@
   .reveal-visible,
   .hero-enter-left,
   .hero-enter-center,
-  .hero-enter-right {
+  .hero-enter-right,
+  .world-crossfade-in,
+  .photo-marquee-left,
+  .photo-marquee-right {
     animation: none;
     transition: none;
   }
+  .photo-marquee-viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+}
+
+@keyframes worldCrossfadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.world-crossfade-in {
+  animation: worldCrossfadeIn 1.1s ease-in-out both;
+}
+
+/* Seamless dual-row Snapshots marquee */
+@keyframes photoMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes photoMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.photo-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.photo-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.photo-marquee-left {
+  animation: photoMarqueeLeft 52s linear infinite;
+}
+
+.photo-marquee-right {
+  animation: photoMarqueeRight 58s linear infinite;
+}
+
+.photo-marquee-viewport:hover .photo-marquee-track,
+.photo-marquee-viewport:focus-within .photo-marquee-track {
+  animation-play-state: paused;
 }
 
 

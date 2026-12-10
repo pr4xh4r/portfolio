@@ -1,9 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { useTheme } from '../context/theme';
+import type { HeroWorldId } from '../data/heroWorlds';
 import { sound } from '../utils/audio';
+import { PixelMosaicEdge } from './PixelNatureAccents';
+import { WorldBackdropLayer } from './WorldBackdropLayer';
 
 interface FooterProps {
   onWarpTo: (sectionId: string) => void;
+  currentWorld: HeroWorldId;
+  previousWorld: HeroWorldId | null;
 }
 
 interface PixelCell {
@@ -20,7 +26,12 @@ interface PixelCell {
  * Footer with an interactive blinking green pixel-matrix animation forming
  * the `pr4xh4r` wordmark, with organic Build X green twinkle and cursor glow.
  */
-export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onWarpTo,
+  currentWorld,
+  previousWorld,
+}) => {
+  const { theme } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -51,10 +62,10 @@ export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
       const isDark = document.documentElement.classList.contains('dark');
       return {
         isDark,
-        base: isDark ? [255, 255, 255, 0.065] : [14, 19, 14, 0.075],
-        mid: isDark ? [30, 160, 18] : [21, 128, 36],
-        bright: isDark ? [112, 230, 39] : [30, 160, 18],
-        peak: isDark ? [168, 255, 102] : [71, 200, 50],
+        base: isDark ? [255, 255, 255, 0.14] : [255, 255, 255, 0.34],
+        mid: isDark ? [71, 200, 50] : [220, 255, 210],
+        bright: isDark ? [112, 230, 39] : [245, 255, 240],
+        peak: isDark ? [168, 255, 102] : [255, 255, 255],
       };
     };
 
@@ -175,8 +186,8 @@ export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
           }
 
           const alpha = palette.isDark
-            ? 0.14 + energy * 0.82
-            : 0.16 + energy * 0.72;
+            ? 0.22 + energy * 0.74
+            : 0.42 + energy * 0.52;
           const pop = drawSize * (0.86 + energy * 0.18);
           const offset = (drawSize - pop) * 0.5;
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
@@ -273,12 +284,26 @@ export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
   }, []);
 
   return (
-    <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] pt-10 pb-0 overflow-hidden text-center z-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pb-8">
+    <footer className="relative overflow-hidden text-center z-10 bg-[var(--bg-page)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-[250px] sm:inset-0 sm:h-full"
+      >
+        <WorldBackdropLayer
+          variant="footer"
+          theme={theme === 'dark' ? 'dark' : 'light'}
+          currentWorld={currentWorld}
+          previousWorld={previousWorld}
+        />
+      </div>
+      <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 footer-nature-veil" />
+      <PixelMosaicEdge edge="top" className="relative z-10" />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-6 pb-4">
         {/* Return to top button */}
         <button
           onClick={scrollToTop}
-          className="px-4 py-2.5 bg-[var(--bg-elevated)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] border border-[var(--border-subtle)] text-[var(--text-body)] text-xs font-medium flex items-center gap-2 rounded-none transition-colors cursor-pointer tracking-wide"
+          className="px-4 py-2.5 bg-white/85 dark:bg-black/75 hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] border border-black/10 dark:border-white/15 text-[var(--text-heading)] text-xs font-medium flex items-center gap-2 rounded-none transition-colors cursor-pointer tracking-wide"
           title="Return to Top"
         >
           <span>Back to top</span>
@@ -286,11 +311,11 @@ export const Footer: React.FC<FooterProps> = ({ onWarpTo }) => {
         </button>
       </div>
 
-      {/* Animated Green Pixel Matrix Wordmark */}
+      {/* Animated Pixel Matrix Wordmark over Nature Meadow */}
       <div
         ref={containerRef}
         aria-label="pr4xh4r"
-        className="w-full overflow-hidden select-none flex justify-center items-end pt-3 pb-0 border-t border-[var(--border-muted)]"
+        className="relative z-10 w-full overflow-hidden select-none flex justify-center items-end pt-2 pb-0"
       >
         <canvas ref={canvasRef} className="block w-full h-auto" />
       </div>

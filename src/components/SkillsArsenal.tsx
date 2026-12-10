@@ -56,8 +56,9 @@ export const SkillsArsenal: React.FC = () => {
       <div className="space-y-8">
         {filteredCategories.map((cat) => (
           <div key={cat.sector} className="space-y-3">
-            <h3 className="text-sm sm:text-base font-bold text-[var(--text-heading)] tracking-tight">
-              {cat.title}
+            <h3 className="text-sm sm:text-base font-bold text-[var(--text-heading)] tracking-tight flex items-center gap-2">
+              <span className="font-mono text-xs text-[var(--accent)]">{cat.sector}</span>
+              <span>{cat.title}</span>
             </h3>
 
             <div className="flex flex-wrap gap-2.5">

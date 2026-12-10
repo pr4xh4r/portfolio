@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
 
+interface MissionRailProps {
+  hidden?: boolean;
+}
+
 /**
  * Sticky 2px scroll-progress hairline directly below the navbar.
  */
-export const MissionRail: React.FC = () => {
+export const MissionRail: React.FC<MissionRailProps> = ({ hidden = false }) => {
   const [scrollPct, setScrollPct] = useState(0);
 
   useEffect(() => {
@@ -38,6 +42,8 @@ export const MissionRail: React.FC = () => {
       window.removeEventListener('resize', onResize);
     };
   }, []);
+
+  if (hidden) return null;
 
   return (
     <div

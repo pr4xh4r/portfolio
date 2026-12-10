@@ -14,11 +14,10 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: 'Home', target: 'hero' },
   { label: 'About', target: 'about' },
-  { label: 'Experience', target: 'experience' },
   { label: 'Hardware', target: 'hardware' },
   { label: 'Software', target: 'projects' },
   { label: 'Skills', target: 'skills' },
-  { label: 'Art', target: 'photos' },
+  { label: 'Snapshots', target: 'photos' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -89,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="text-sm sm:text-base font-bold font-mono tracking-tight text-[var(--text-heading)] hover:text-[var(--accent)] transition-colors focus:outline-none flex items-center gap-2.5 group cursor-pointer shrink-0"
         >
           <div className="w-7 h-7 rounded-full overflow-hidden bg-[var(--bg-elevated)] border border-[var(--accent-border)] flex items-center justify-center group-hover:border-[var(--accent)] transition-colors">
-            <img src={assetUrl('/hero_avatar.png')} alt="pr4xh4r" className="w-full h-full object-cover object-top scale-110" />
+            <img src={assetUrl('/hero_avatar_tshirt.png')} alt="pr4xh4r" className="w-full h-full object-cover object-top scale-110" />
           </div>
           <span>pr4xh4r</span>
         </button>

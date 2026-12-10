@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mail, ArrowDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { sound } from '../utils/audio';
+import { PixelSproutIcon } from './PixelNatureAccents';
+import { AnimatedHeroAvatar } from './AnimatedHeroAvatar';
 import { assetUrl } from '../utils/assetUrl';
 
 interface HeroProps {
@@ -88,18 +90,15 @@ export const Hero: React.FC<HeroProps> = ({ onWarpTo }) => {
       {/* Centered Stacked Hero: Portrait on Top | Centered Info Below */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-6xl w-full mx-auto">
         <div className="flex flex-col items-center text-center gap-8 sm:gap-10">
-          {/* Top Center: Big Transparent Hero Portrait */}
+          {/* Top Center: Big Animated Hero Portrait */}
           <div className="hero-enter-center flex justify-center items-center w-full">
-            <img
-              src={assetUrl('/hero_avatar.png')}
-              alt={profile.name}
-              className="w-[350px] max-w-full sm:w-[505px] md:w-[595px] lg:w-[640px] xl:w-[704px] h-auto object-contain block select-none drop-shadow-[0_18px_36px_rgba(0,0,0,0.35)]"
-            />
+            <AnimatedHeroAvatar alt={profile.name} />
           </div>
 
           {/* Below Portrait: Centered Identity, Focus Areas & CTAs */}
           <div className="hero-enter-right flex flex-col items-center text-center space-y-6 w-full">
             <div className="flex flex-col items-center space-y-3.5">
+              <PixelSproutIcon className="w-7 h-7" />
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[10px] sm:text-[11px] font-medium tracking-wide text-[var(--text-muted)]">
                 <span className="w-2 h-2 rounded-full bg-[var(--status-green)] animate-pulse" />
                 <span>Physical AI Developer</span>
@@ -123,29 +122,8 @@ export const Hero: React.FC<HeroProps> = ({ onWarpTo }) => {
               </div>
 
               <p className="text-xs sm:text-sm text-[var(--text-dim)] max-w-xs sm:max-w-md lg:max-w-lg leading-relaxed pt-0.5">
-                I build robots, Raspberry Pi hardware, and local computer vision tools—from wiring and CAD to working code.
+                I build physical AI, embedded robotics, and software made to run in the real world.
               </p>
-            </div>
-
-            <div className="dev-card rounded-none p-4 sm:p-5 max-w-sm sm:max-w-md lg:max-w-lg w-full space-y-3">
-              <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-[var(--accent)] uppercase tracking-wider pb-2 border-b border-[var(--border-muted)]">
-                <span>What I Build</span>
-                <span className="font-mono text-[10px] text-[var(--text-dim)]">3 Layers</span>
-              </div>
-              <div className="space-y-2.5 text-xs text-left">
-                <div className="flex items-start gap-2.5 text-[var(--text-body)] leading-relaxed">
-                  <span className="font-mono text-[10px] text-[var(--accent)] font-bold shrink-0 mt-0.5">01</span>
-                  <span>Vision &amp; Local AI — YOLOv8, OpenCV, offline LLMs, and voice commands</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-[var(--text-body)] leading-relaxed">
-                  <span className="font-mono text-[10px] text-[var(--accent)] font-bold shrink-0 mt-0.5">02</span>
-                  <span>Motors &amp; Sensors — Raspberry Pi, Arduino, PID control, and ultrasonic sensors</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-[var(--text-body)] leading-relaxed">
-                  <span className="font-mono text-[10px] text-[var(--accent)] font-bold shrink-0 mt-0.5">03</span>
-                  <span>Build X — open-source hardware builds and live control dashboards</span>
-                </div>
-              </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3">

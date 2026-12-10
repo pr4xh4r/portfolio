@@ -1,8 +1,10 @@
 import React from 'react';
+import { useTheme } from '../context/theme';
 import { assetUrl } from '../utils/assetUrl';
 
 interface ProjectLogoAsset {
   src: string;
+  darkSrc?: string;
   alt: string;
   isPhoto?: boolean;
 }
@@ -17,7 +19,7 @@ const PROJECT_LOGO_ASSETS: Record<string, ProjectLogoAsset> = {
   // Software projects (real brand logos/favicons fetched from repos)
   agyp: { src: '/logos/agyp.svg', alt: 'agyp logo' },
   cryptocompanion: { src: '/logos/cryptocompanion.svg', alt: 'CryptoCompanion logo' },
-  filo: { src: '/logos/filo-dark.webp', alt: 'Filo app icon' },
+  filo: { src: '/logos/filo-light.webp', darkSrc: '/logos/filo-dark.webp', alt: 'Filo app icon' },
   wagr: { src: '/logos/wagr.svg', alt: 'Wagr logo' },
 
   // Organization
@@ -33,6 +35,7 @@ interface ProjectLogoProps {
  * Renders the real logo or photo thumbnail fetched from each project's repository.
  */
 export const ProjectLogo: React.FC<ProjectLogoProps> = ({ id, className = 'w-full h-full' }) => {
+  const { theme } = useTheme();
   const asset = PROJECT_LOGO_ASSETS[id];
   if (!asset) {
     return (
@@ -42,9 +45,11 @@ export const ProjectLogo: React.FC<ProjectLogoProps> = ({ id, className = 'w-ful
     );
   }
 
+  const resolvedSrc = theme === 'dark' && asset.darkSrc ? asset.darkSrc : asset.src;
+
   return (
     <img
-      src={assetUrl(asset.src)}
+      src={assetUrl(resolvedSrc)}
       alt={asset.alt}
       loading="lazy"
       decoding="async"
