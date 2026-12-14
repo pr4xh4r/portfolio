@@ -38,11 +38,10 @@ export const About: React.FC = () => {
           {/* Left Column: Story */}
           <div className="lg:col-span-7 space-y-4">
             <h3 className="text-lg sm:text-xl font-bold text-[var(--text-heading)] leading-snug">
-              I&apos;m Prakhar Sharma. I like taking things apart to see how they work, then building better ones.
+              Hi, I&apos;m Prakhar Sharma — curious about how everything works.
             </h3>
             <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-              Most of what I make starts from a real problem I ran into myself. When a workflow feels repetitive, a device leans too heavily on the cloud, or a tool simply does not exist yet, I build a solution for it: an autonomous robot, a small automation bot, or an open-source release through{' '}
-              <span className="text-[var(--accent)] font-medium">Build x</span>.
+              When I run into a problem, I don&apos;t just copy how someone else patched it. I apply first-principles thinking — breaking things down to the basics until I see what&apos;s actually going on — and then build a solution that works.
             </p>
             <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
               Outside hardware and code, I spend a lot of time reading and thinking about rockets, spaceflight, and how the universe works. To me, it is all the same curiosity: understand the physics, respect the constraints, and build things that genuinely help people.
