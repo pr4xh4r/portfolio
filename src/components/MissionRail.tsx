@@ -1,26 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface MissionRailProps {
   hidden?: boolean;
 }
 
 /**
- * Sticky 2px scroll-progress hairline directly below the navbar.
+ * Zero-rerender sticky 2px scroll-progress hairline driven purely by GPU scaleX.
  */
 export const MissionRail: React.FC<MissionRailProps> = ({ hidden = false }) => {
-  const [scrollPct, setScrollPct] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (hidden) return;
     let rafId = 0;
     let docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    let lastPct = -1;
 
     const update = () => {
       rafId = 0;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      if (Math.abs(pct - lastPct) >= 0.35) {
-        lastPct = pct;
-        setScrollPct(pct);
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
     };
 
@@ -41,7 +40,7 @@ export const MissionRail: React.FC<MissionRailProps> = ({ hidden = false }) => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
-  }, []);
+  }, [hidden]);
 
   if (hidden) return null;
 
@@ -51,8 +50,9 @@ export const MissionRail: React.FC<MissionRailProps> = ({ hidden = false }) => {
       className="fixed top-14 left-0 right-0 h-[2px] bg-[var(--border-muted)] z-30 pointer-events-none"
     >
       <div
-        className="h-full bg-[var(--accent-fill)] transition-[width] duration-75"
-        style={{ width: `${scrollPct}%` }}
+        ref={barRef}
+        className="h-full w-full origin-left bg-[var(--accent-fill)] will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
       />
     </div>
   );

@@ -30,7 +30,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectBuild }) => {
             status={project.status}
             tagline={project.tagline}
             description={project.description}
-            cardCommand={project.cardCommand}
             externalUrl={project.github}
             actionLabel={project.actionLabel}
             onOpenDetails={onSelectBuild}

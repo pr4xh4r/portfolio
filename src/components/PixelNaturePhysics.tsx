@@ -24,6 +24,7 @@ export function PixelNaturePhysics({
     basePath ?? (theme === 'dark' ? '/backgrounds/nature-night' : '/backgrounds/nature-day');
 
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [isNearViewport, setIsNearViewport] = useState(variant === 'hero');
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -47,7 +48,7 @@ export function PixelNaturePhysics({
     video.defaultMuted = true;
     video.playsInline = true;
 
-    let isVisible = true;
+    let isVisible = variant === 'hero';
     const syncPlayback = () => {
       if (isVisible && !document.hidden) {
         void video.play().catch(() => {
@@ -57,6 +58,20 @@ export function PixelNaturePhysics({
         video.pause();
       }
     };
+
+    const nearObserver =
+      variant === 'footer'
+        ? new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                setIsNearViewport(true);
+                nearObserver?.disconnect();
+              }
+            },
+            { rootMargin: '700px 0px' }
+          )
+        : null;
+    nearObserver?.observe(video);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -71,28 +86,32 @@ export function PixelNaturePhysics({
     syncPlayback();
 
     return () => {
+      nearObserver?.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
     };
-  }, [loadedKey, reducedMotion, resolvedBase]);
+  }, [loadedKey, reducedMotion, resolvedBase, variant]);
 
   if (reducedMotion) return null;
 
   const objectPositionClass = variant === 'footer' ? 'object-bottom' : 'object-[50%_76%]';
+  const markLoaded = () => {
+    setLoadedKey((prev) => (prev === resolvedBase ? prev : resolvedBase));
+  };
 
   return (
     <video
       key={resolvedBase}
       ref={videoRef}
-      autoPlay
+      autoPlay={variant === 'hero' || isNearViewport}
       loop
       muted
       playsInline
-      preload="auto"
+      preload={variant === 'hero' || isNearViewport ? 'auto' : 'none'}
       aria-hidden="true"
-      onLoadedData={() => setLoadedKey(resolvedBase)}
-      onCanPlay={() => setLoadedKey(resolvedBase)}
-      onPlaying={() => setLoadedKey(resolvedBase)}
+      onLoadedData={markLoaded}
+      onCanPlay={markLoaded}
+      onPlaying={markLoaded}
       onError={() => setLoadedKey((prev) => (prev === resolvedBase ? null : prev))}
       className={`pointer-events-none select-none w-full h-full object-cover ${objectPositionClass} [image-rendering:pixelated] transition-opacity duration-500 ${
         isVideoReady ? 'opacity-100' : 'opacity-0'

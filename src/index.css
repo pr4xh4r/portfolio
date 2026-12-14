@@ -121,12 +121,12 @@
   background-color: var(--bg-page);
 }
 
-/* Lightweight bottom seam fades so animated Hero, Contact & Footer worlds stay vivid */
+/* Keep animated Hero, Contact & Footer worlds vivid with fade strictly behind mosaic edge */
 .hero-nature-veil {
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0) 74%,
+    rgba(255, 255, 255, 0) 87%,
     var(--bg-page) 100%
   );
 }
@@ -135,19 +135,22 @@
   background: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0) 74%,
+    rgba(0, 0, 0, 0) 87%,
     var(--bg-page) 100%
   );
 }
 
-/* Softens bright Mars sky slightly in Dark Mode while keeping dunes crisp */
+/* Softens bright Mars sky slightly in Dark Mode via lightweight compositor opacity */
 .dark .hero-world-mars {
-  filter: brightness(0.88) saturate(0.96);
+  opacity: 0.9;
 }
 
-/* Keeps Moon/Universe cosmic skies crisp in Light Mode */
-html:not(.dark) .hero-world-cosmic {
-  filter: contrast(1.03);
+.hero-world-cosmic {
+  opacity: 1;
+}
+
+section {
+  contain: layout style;
 }
 
 .footer-nature-veil {
@@ -364,11 +367,15 @@ html:not(.dark) .hero-world-cosmic {
   .hero-enter-left,
   .hero-enter-center,
   .hero-enter-right,
+  .lens-glint-sweep,
   .world-crossfade-in,
   .photo-marquee-left,
   .photo-marquee-right {
     animation: none;
     transition: none;
+  }
+  .lens-glint-sweep {
+    display: none;
   }
   .photo-marquee-viewport {
     overflow-x: auto;
@@ -428,9 +435,36 @@ html:not(.dark) .hero-world-cosmic {
   animation: photoMarqueeRight 58s linear infinite;
 }
 
-.photo-marquee-viewport:hover .photo-marquee-track,
-.photo-marquee-viewport:focus-within .photo-marquee-track {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .photo-marquee-viewport:hover .photo-marquee-track,
+  .photo-marquee-viewport:focus-within .photo-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* GPU-composited specular sweep inside Hero avatar lenses (zero JS re-renders) */
+@keyframes lensGlintSweep {
+  0%, 24% {
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    transform: translate3d(440px, 0, 0);
+  }
+  40.01%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lens-glint-sweep {
+  animation: lensGlintSweep 5.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
 }
 
 

@@ -23,7 +23,7 @@ const PROJECT_LOGO_ASSETS: Record<string, ProjectLogoAsset> = {
   wagr: { src: '/logos/wagr.svg', alt: 'Wagr logo' },
 
   // Organization
-  buildx: { src: '/logos/buildx.svg', alt: 'Build X logo' },
+  buildx: { src: '/logos/buildx.svg', alt: 'Build x logo' },
 };
 
 interface ProjectLogoProps {

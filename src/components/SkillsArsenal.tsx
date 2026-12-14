@@ -25,11 +25,11 @@ export const SkillsArsenal: React.FC = () => {
         <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
       </div>
 
-      {/* Category Filter Tabs */}
-      <div className="flex flex-wrap gap-2 mb-8 pb-4 border-b border-[var(--border-muted)]">
+      {/* Category Filter Tabs (swipeable single-row strip on mobile, wrapped grid on tablet/desktop) */}
+      <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 mb-8 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-[var(--border-muted)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           onClick={() => handleSectorChange('ALL')}
-          className={`px-3.5 py-1.5 text-xs font-medium rounded-none border transition-colors cursor-pointer ${
+          className={`shrink-0 px-3.5 py-2 sm:py-1.5 text-xs font-medium rounded-none border transition-colors cursor-pointer ${
             selectedSector === 'ALL'
               ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] border-[var(--accent-border)] font-semibold'
               : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text-heading)]'
@@ -41,7 +41,7 @@ export const SkillsArsenal: React.FC = () => {
           <button
             key={cat.sector}
             onClick={() => handleSectorChange(cat.sector)}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-none border transition-colors cursor-pointer ${
+            className={`shrink-0 px-3.5 py-2 sm:py-1.5 text-xs font-medium rounded-none border transition-colors cursor-pointer whitespace-nowrap ${
               selectedSector === cat.sector
                 ? 'bg-[var(--accent-fill)] text-[var(--accent-contrast)] border-[var(--accent-border)] font-semibold'
                 : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text-heading)]'
@@ -61,12 +61,11 @@ export const SkillsArsenal: React.FC = () => {
               <span>{cat.title}</span>
             </h3>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
               {cat.skills.map((skill) => (
                 <div
                   key={skill.name}
-                  onMouseEnter={() => sound.playBlip(750, 0.02)}
-                  className="dev-card px-3.5 py-2 rounded-none flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-heading)] hover:text-[var(--accent)] transition-colors"
+                  className="dev-card px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-none flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-heading)] hover:text-[var(--accent)] transition-colors"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
                   <span>{skill.name}</span>

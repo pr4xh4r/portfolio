@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useTheme } from '../context/theme';
+import { useWorldCycle } from '../context/worldCycle';
 import type { HeroWorldId } from '../data/heroWorlds';
 import { sound } from '../utils/audio';
 import { PixelMosaicEdge } from './PixelNatureAccents';
@@ -8,32 +9,109 @@ import { WorldBackdropLayer } from './WorldBackdropLayer';
 
 interface FooterProps {
   onWarpTo: (sectionId: string) => void;
-  currentWorld: HeroWorldId;
-  previousWorld: HeroWorldId | null;
 }
 
 interface PixelCell {
   x: number;
   y: number;
-  nx: number;
-  ny: number;
   phase: number;
   spark: number;
   hoverEnergy: number;
 }
 
+interface WorldPalette {
+  base: [number, number, number, number];
+  mid: [number, number, number];
+  bright: [number, number, number];
+  peak: [number, number, number];
+  alphaFloor: number;
+  alphaSpan: number;
+}
+
+function resolveWorldWordmarkPalette(world: HeroWorldId, isDark: boolean): WorldPalette {
+  switch (world) {
+    case 'moon':
+      // High-contrast monochrome greyscale (graphite -> gunmetal -> silver highlight) over bright lunar regolith
+      return {
+        base: [26, 30, 36, 0.58],
+        mid: [58, 64, 74],
+        bright: [108, 116, 128],
+        peak: [242, 245, 250],
+        alphaFloor: 0.62,
+        alphaSpan: 0.34,
+      };
+    case 'mars':
+      // Deep iron-oxide shadow base over sunlit red dunes with solar amber highlights
+      return {
+        base: [36, 14, 10, 0.50],
+        mid: [242, 128, 42],
+        bright: [255, 192, 68],
+        peak: [255, 245, 204],
+        alphaFloor: 0.58,
+        alphaSpan: 0.40,
+      };
+    case 'titan':
+      // Warm golden Saturn amber sparks over dark hydrocarbon shore
+      return {
+        base: [255, 224, 164, 0.30],
+        mid: [232, 160, 56],
+        bright: [255, 212, 98],
+        peak: [255, 248, 218],
+        alphaFloor: 0.42,
+        alphaSpan: 0.54,
+      };
+    case 'universe':
+      // Rich cosmic purple & lavender highlights over pitch-black deep space
+      return {
+        base: [196, 176, 255, 0.30],
+        mid: [147, 88, 245],
+        bright: [192, 120, 255],
+        peak: [240, 218, 255],
+        alphaFloor: 0.42,
+        alphaSpan: 0.54,
+      };
+    case 'earth':
+    default:
+      return isDark
+        ? {
+            base: [195, 255, 180, 0.24],
+            mid: [71, 200, 50],
+            bright: [112, 230, 39],
+            peak: [196, 255, 130],
+            alphaFloor: 0.30,
+            alphaSpan: 0.66,
+          }
+        : {
+            base: [255, 255, 255, 0.48],
+            mid: [200, 255, 188],
+            bright: [112, 230, 39],
+            peak: [255, 255, 255],
+            alphaFloor: 0.50,
+            alphaSpan: 0.46,
+          };
+  }
+}
+
+function lerpNum(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
 /**
- * Footer with an interactive blinking green pixel-matrix animation forming
- * the `pr4xh4r` wordmark, with organic Build X green twinkle and cursor glow.
+ * Footer with an interactive blinking pixel-matrix `pr4xh4r` wordmark whose palette
+ * adapts smoothly to the active world backdrop (Earth, Moon, Mars, Titan, Universe).
  */
 export const Footer: React.FC<FooterProps> = ({
   onWarpTo,
-  currentWorld,
-  previousWorld,
 }) => {
   const { theme } = useTheme();
+  const { currentWorld, previousWorld } = useWorldCycle();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const worldRef = useRef<HeroWorldId>(currentWorld);
+
+  useEffect(() => {
+    worldRef.current = currentWorld;
+  }, [currentWorld]);
 
   const scrollToTop = () => {
     sound.playWarp();
@@ -48,47 +126,64 @@ export const Footer: React.FC<FooterProps> = ({
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const frameInterval = isCoarsePointer ? 42 : 32;
     let rafId = 0;
-    let isVisible = true;
+    let isVisible = false;
     let cells: PixelCell[] = [];
     let cellSize = 8;
     let width = 0;
     let height = 0;
+    let canvasLeft = 0;
+    let canvasTop = 0;
     let pointerX = -9999;
     let pointerY = -9999;
     let pointerActive = false;
 
-    const getPalette = () => {
-      const isDark = document.documentElement.classList.contains('dark');
-      return {
-        isDark,
-        base: isDark ? [255, 255, 255, 0.14] : [255, 255, 255, 0.34],
-        mid: isDark ? [71, 200, 50] : [220, 255, 210],
-        bright: isDark ? [112, 230, 39] : [245, 255, 240],
-        peak: isDark ? [168, 255, 102] : [255, 255, 255],
-      };
+    const initialIsDark = document.documentElement.classList.contains('dark');
+    const first = resolveWorldWordmarkPalette(worldRef.current, initialIsDark);
+    const activePalette: WorldPalette = {
+      base: [...first.base],
+      mid: [...first.mid],
+      bright: [...first.bright],
+      peak: [...first.peak],
+      alphaFloor: first.alphaFloor,
+      alphaSpan: first.alphaSpan,
     };
 
-    let palette = getPalette();
+    const stepPaletteBlend = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      const target = resolveWorldWordmarkPalette(worldRef.current, isDark);
+      const speed = prefersReducedMotion ? 1 : 0.1;
+
+      for (let i = 0; i < 4; i++) {
+        activePalette.base[i] = lerpNum(activePalette.base[i], target.base[i], speed);
+      }
+      for (let i = 0; i < 3; i++) {
+        activePalette.mid[i] = lerpNum(activePalette.mid[i], target.mid[i], speed);
+        activePalette.bright[i] = lerpNum(activePalette.bright[i], target.bright[i], speed);
+        activePalette.peak[i] = lerpNum(activePalette.peak[i], target.peak[i], speed);
+      }
+      activePalette.alphaFloor = lerpNum(activePalette.alphaFloor, target.alphaFloor, speed);
+      activePalette.alphaSpan = lerpNum(activePalette.alphaSpan, target.alphaSpan, speed);
+    };
 
     const buildWordmarkGrid = () => {
       const rect = container.getBoundingClientRect();
       width = Math.max(320, Math.floor(rect.width));
-      // Responsive band height proportional to 19vw wordmark
       height = Math.max(96, Math.min(310, Math.floor(width * 0.215)));
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, width < 640 || isCoarsePointer ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Step size scales cleanly from mobile (~6px) to desktop (~12px) for fast rendering
       cellSize = Math.max(6, Math.min(12, Math.round(width / 118)));
       const gap = Math.max(1.2, cellSize * 0.18);
 
-      // Sample 'pr4xh4r' in Pixelify Sans onto an offscreen canvas
       const off = document.createElement('canvas');
       off.width = width;
       off.height = height;
@@ -115,8 +210,6 @@ export const Footer: React.FC<FooterProps> = ({
             nextCells.push({
               x: px + gap * 0.5,
               y: py + gap * 0.5,
-              nx: px / Math.max(1, width),
-              ny: py / Math.max(1, height),
               phase: (px * 0.037 + py * 0.053) % (Math.PI * 2),
               spark: Math.random(),
               hoverEnergy: 0,
@@ -129,29 +222,33 @@ export const Footer: React.FC<FooterProps> = ({
     };
 
     const drawFrame = (nowMs: number) => {
+      stepPaletteBlend();
       ctx.clearRect(0, 0, width, height);
       const t = nowMs * 0.001;
       const drawSize = Math.max(2, cellSize - Math.max(1.2, cellSize * 0.18));
       const hoverRadius = Math.max(85, width * 0.095);
 
+      const baseR = Math.round(activePalette.base[0]);
+      const baseG = Math.round(activePalette.base[1]);
+      const baseB = Math.round(activePalette.base[2]);
+      const baseA = activePalette.base[3];
+
       for (let i = 0; i < cells.length; i++) {
         const c = cells[i];
 
         if (prefersReducedMotion) {
-          const staticGreen = (i * 17) % 11 === 0;
-          ctx.fillStyle = staticGreen
-            ? `rgba(${palette.bright[0]}, ${palette.bright[1]}, ${palette.bright[2]}, 0.45)`
-            : `rgba(${palette.base[0]}, ${palette.base[1]}, ${palette.base[2]}, ${palette.base[3]})`;
+          const staticAccent = (i * 17) % 11 === 0;
+          ctx.fillStyle = staticAccent
+            ? `rgba(${Math.round(activePalette.bright[0])}, ${Math.round(activePalette.bright[1])}, ${Math.round(activePalette.bright[2])}, 0.72)`
+            : `rgba(${baseR}, ${baseG}, ${baseB}, ${baseA.toFixed(3)})`;
           ctx.fillRect(c.x, c.y, drawSize, drawSize);
           continue;
         }
 
-        // Organic independent blinking/twinkling green pixels (no left-to-right sweep)
-        const speed = 1.6 + (c.spark * 2.4);
+        const speed = 1.6 + c.spark * 2.4;
         const blinkWave = Math.sin(t * speed + c.phase * 3.1 + c.spark * 6.283);
         const shimmer = blinkWave > 0.35 ? Math.pow((blinkWave - 0.35) / 0.65, 1.35) : 0;
 
-        // Interactive cursor glow
         if (pointerActive) {
           const dx = c.x - pointerX;
           const dy = c.y - pointerY;
@@ -166,31 +263,28 @@ export const Footer: React.FC<FooterProps> = ({
         const energy = Math.min(1, Math.max(shimmer * 0.92, c.hoverEnergy));
 
         if (energy < 0.04) {
-          ctx.fillStyle = `rgba(${palette.base[0]}, ${palette.base[1]}, ${palette.base[2]}, ${palette.base[3]})`;
+          ctx.fillStyle = `rgba(${baseR}, ${baseG}, ${baseB}, ${baseA.toFixed(3)})`;
           ctx.fillRect(c.x, c.y, drawSize, drawSize);
         } else {
-          // Interpolate green color & subtle pixel pop
-          let r = palette.mid[0];
-          let g = palette.mid[1];
-          let b = palette.mid[2];
+          let r = activePalette.mid[0];
+          let g = activePalette.mid[1];
+          let b = activePalette.mid[2];
           if (energy > 0.72) {
             const k = (energy - 0.72) / 0.28;
-            r = Math.round(palette.bright[0] + (palette.peak[0] - palette.bright[0]) * k);
-            g = Math.round(palette.bright[1] + (palette.peak[1] - palette.bright[1]) * k);
-            b = Math.round(palette.bright[2] + (palette.peak[2] - palette.bright[2]) * k);
+            r = activePalette.bright[0] + (activePalette.peak[0] - activePalette.bright[0]) * k;
+            g = activePalette.bright[1] + (activePalette.peak[1] - activePalette.bright[1]) * k;
+            b = activePalette.bright[2] + (activePalette.peak[2] - activePalette.bright[2]) * k;
           } else if (energy > 0.3) {
             const k = (energy - 0.3) / 0.42;
-            r = Math.round(palette.mid[0] + (palette.bright[0] - palette.mid[0]) * k);
-            g = Math.round(palette.mid[1] + (palette.bright[1] - palette.mid[1]) * k);
-            b = Math.round(palette.mid[2] + (palette.bright[2] - palette.mid[2]) * k);
+            r = activePalette.mid[0] + (activePalette.bright[0] - activePalette.mid[0]) * k;
+            g = activePalette.mid[1] + (activePalette.bright[1] - activePalette.mid[1]) * k;
+            b = activePalette.mid[2] + (activePalette.bright[2] - activePalette.mid[2]) * k;
           }
 
-          const alpha = palette.isDark
-            ? 0.22 + energy * 0.74
-            : 0.42 + energy * 0.52;
+          const alpha = activePalette.alphaFloor + energy * activePalette.alphaSpan;
           const pop = drawSize * (0.86 + energy * 0.18);
           const offset = (drawSize - pop) * 0.5;
-          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${alpha.toFixed(3)})`;
           ctx.fillRect(c.x + offset, c.y + offset, pop, pop);
         }
       }
@@ -199,11 +293,11 @@ export const Footer: React.FC<FooterProps> = ({
     let lastFrameTime = 0;
 
     const tick = (now: number) => {
-      if (!isVisible) {
+      if (!isVisible || document.hidden) {
         rafId = 0;
         return;
       }
-      if (now - lastFrameTime >= 32) {
+      if (now - lastFrameTime >= frameInterval) {
         lastFrameTime = now;
         drawFrame(now);
       }
@@ -215,15 +309,20 @@ export const Footer: React.FC<FooterProps> = ({
     };
 
     const startLoop = () => {
-      if (!rafId && isVisible) {
+      if (!rafId && isVisible && !document.hidden) {
         rafId = requestAnimationFrame(tick);
       }
     };
 
-    const onPointerMove = (e: PointerEvent) => {
+    const onPointerEnter = () => {
       const rect = canvas.getBoundingClientRect();
-      pointerX = e.clientX - rect.left;
-      pointerY = e.clientY - rect.top;
+      canvasLeft = rect.left;
+      canvasTop = rect.top;
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      pointerX = e.clientX - canvasLeft;
+      pointerY = e.clientY - canvasTop;
       pointerActive = true;
     };
 
@@ -233,11 +332,18 @@ export const Footer: React.FC<FooterProps> = ({
 
     const onResize = () => {
       buildWordmarkGrid();
+      const rect = canvas.getBoundingClientRect();
+      canvasLeft = rect.left;
+      canvasTop = rect.top;
       drawFrame(performance.now());
     };
 
+    const onVisibilityChange = () => {
+      if (!document.hidden && isVisible) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     const themeObserver = new MutationObserver(() => {
-      palette = getPalette();
       drawFrame(performance.now());
     });
     themeObserver.observe(document.documentElement, {
@@ -258,6 +364,9 @@ export const Footer: React.FC<FooterProps> = ({
     const init = () => {
       if (disposed) return;
       buildWordmarkGrid();
+      const rect = canvas.getBoundingClientRect();
+      canvasLeft = rect.left;
+      canvasTop = rect.top;
       drawFrame(performance.now());
       startLoop();
     };
@@ -269,17 +378,24 @@ export const Footer: React.FC<FooterProps> = ({
     }
 
     window.addEventListener('resize', onResize, { passive: true });
-    container.addEventListener('pointermove', onPointerMove, { passive: true });
-    container.addEventListener('pointerleave', onPointerLeave);
+    if (supportsHover) {
+      container.addEventListener('pointerenter', onPointerEnter, { passive: true });
+      container.addEventListener('pointermove', onPointerMove, { passive: true });
+      container.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    }
 
     return () => {
       disposed = true;
       if (rafId) cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       themeObserver.disconnect();
       visObserver.disconnect();
       window.removeEventListener('resize', onResize);
-      container.removeEventListener('pointermove', onPointerMove);
-      container.removeEventListener('pointerleave', onPointerLeave);
+      if (supportsHover) {
+        container.removeEventListener('pointerenter', onPointerEnter);
+        container.removeEventListener('pointermove', onPointerMove);
+        container.removeEventListener('pointerleave', onPointerLeave);
+      }
     };
   }, []);
 
@@ -300,7 +416,6 @@ export const Footer: React.FC<FooterProps> = ({
       <PixelMosaicEdge edge="top" className="relative z-10" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center pt-6 pb-4">
-        {/* Return to top button */}
         <button
           onClick={scrollToTop}
           className="px-4 py-2.5 bg-white/85 dark:bg-black/75 hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] border border-black/10 dark:border-white/15 text-[var(--text-heading)] text-xs font-medium flex items-center gap-2 rounded-none transition-colors cursor-pointer tracking-wide"
@@ -311,7 +426,7 @@ export const Footer: React.FC<FooterProps> = ({
         </button>
       </div>
 
-      {/* Animated Pixel Matrix Wordmark over Nature Meadow */}
+      {/* World-Aware Animated Pixel Matrix Wordmark */}
       <div
         ref={containerRef}
         aria-label="pr4xh4r"

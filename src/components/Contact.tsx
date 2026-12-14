@@ -1,20 +1,35 @@
 import React, { useState } from 'react';
-import { Send, Copy, Check, Clock, Mail } from 'lucide-react';
+import { Send, Copy, Check, Clock, Mail, Loader2 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useTheme } from '../context/theme';
 import { assetUrl } from '../utils/assetUrl';
 import { sound } from '../utils/audio';
 import { GithubIcon, LinkedinIcon, TwitterIcon } from './Icons';
 
+const CUSTOM_TOPIC_VALUE = '__custom__';
+// Public Web3Forms access key (safe for client-side code; override via VITE_WEB3FORMS_ACCESS_KEY if needed)
+const WEB3FORMS_ACCESS_KEY = (
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'a22aac6c-054d-44a1-81b7-9343b4f80699'
+).trim();
+
 export const Contact: React.FC = () => {
   const { profile } = PORTFOLIO_DATA;
-  const marsBackdrop = assetUrl('/backgrounds/planet-mars.webp');
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  const contactBackdrop = assetUrl(
+    isDark ? '/backgrounds/sea-night.webp' : '/backgrounds/sea-day.webp'
+  );
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     topic: 'Physical AI & Robotics',
+    customTopic: '',
     message: '',
   });
-  const [transmitted, setTransmitted] = useState(false);
+  const [botcheck, setBotcheck] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [transmitted, setTransmitted] = useState<'web3forms' | 'mailto' | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopy = () => {
@@ -24,26 +39,87 @@ export const Contact: React.FC = () => {
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (submitting || botcheck) return;
 
-    const subject = encodeURIComponent(`[${formData.topic}] Message from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nTopic: ${formData.topic}\n\n${formData.message}`
-    );
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    const resolvedTopic =
+      formData.topic === CUSTOM_TOPIC_VALUE ? formData.customTopic.trim() : formData.topic;
+    if (!name || !email || !message || !resolvedTopic) return;
 
+    setSubmitError(null);
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      const subject = encodeURIComponent(`[${resolvedTopic}] Message from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nTopic: ${resolvedTopic}\n\n${message}`
+      );
+      sound.playWarp();
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setTransmitted('mailto');
+      sound.playSuccess();
+      setFormData({
+        name: '',
+        email: '',
+        topic: 'Physical AI & Robotics',
+        customTopic: '',
+        message: '',
+      });
+      setTimeout(() => setTransmitted(null), 6000);
+      return;
+    }
+
+    setSubmitting(true);
     sound.playWarp();
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setTransmitted(true);
-    sound.playSuccess();
-    setFormData({
-      name: '',
-      email: '',
-      topic: 'Physical AI & Robotics',
-      message: '',
-    });
-    setTimeout(() => setTransmitted(false), 6000);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `[${resolvedTopic}] Message from ${name}`,
+          from_name: 'pr4xh4r Portfolio',
+          replyto: email,
+          botcheck: false,
+          name,
+          email,
+          topic: resolvedTopic,
+          message,
+        }),
+      });
+
+      const result = (await response.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || 'Could not send right now. Please try again.');
+      }
+
+      setTransmitted('web3forms');
+      sound.playSuccess();
+      setFormData({
+        name: '',
+        email: '',
+        topic: 'Physical AI & Robotics',
+        customTopic: '',
+        message: '',
+      });
+      setTimeout(() => setTransmitted(null), 6000);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : 'Something went wrong while sending your message.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -56,15 +132,15 @@ export const Contact: React.FC = () => {
         <div className="h-[1px] bg-[var(--border-subtle)] flex-grow max-w-md"></div>
       </div>
 
-      {/* Theme-Synced Contact Card with Static Mars Backdrop */}
+      {/* Theme-Synced Contact Card Backdrop */}
       <div className="dev-card bg-[var(--bg-surface)] text-[var(--text-body)] border border-[var(--border-subtle)] p-6 sm:p-8 lg:p-10 rounded-none relative overflow-hidden">
         <img
-          src={marsBackdrop}
+          src={contactBackdrop}
           alt=""
           loading="lazy"
           decoding="async"
           aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-bottom [image-rendering:pixelated] hero-world-mars"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-[50%_60%] [image-rendering:pixelated]"
         />
         <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 contact-card-nature-veil" />
 
@@ -74,11 +150,11 @@ export const Contact: React.FC = () => {
             <div className="space-y-5">
               <div className="flex items-center gap-2 text-[var(--text-heading)] text-sm pb-3 border-b border-[var(--border-muted)] font-semibold">
                 <Mail className="w-4 h-4 text-[var(--accent)]" />
-                <span>Direct Channels</span>
+                <span>Get in Touch</span>
               </div>
 
               <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                Working on robotics, edge AI, or hardware-software prototypes—or want to collaborate with Build X? Reach out directly below.
+                Building something in robotics or edge AI, or want to work together through Build x? Drop a message here or email me.
               </p>
 
               {/* Email quick copy panel */}
@@ -150,7 +226,9 @@ export const Contact: React.FC = () => {
           <div className="lg:col-span-7 lg:pl-6 lg:border-l border-[var(--border-muted)]">
             <div className="flex items-center justify-between pb-3 mb-5 border-b border-[var(--border-muted)] text-sm font-semibold">
               <span className="text-[var(--text-heading)]">Send a Message</span>
-              <span className="text-xs font-normal text-[var(--text-dim)]">Opens your email client</span>
+              <span className="text-xs font-normal text-[var(--text-dim)]">
+                {WEB3FORMS_ACCESS_KEY ? 'Direct to inbox' : 'Opens your email client'}
+              </span>
             </div>
 
             {transmitted ? (
@@ -159,14 +237,26 @@ export const Contact: React.FC = () => {
                   <Check className="w-6 h-6" />
                 </div>
                 <h4 className="text-lg font-bold text-[var(--accent)]">
-                  Email draft ready
+                  {transmitted === 'web3forms' ? 'Message sent' : 'Email draft ready'}
                 </h4>
                 <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto">
-                  Your mail app should open with your message prefilled. You can also write directly to {profile.email}.
+                  {transmitted === 'web3forms'
+                    ? 'Got it. Your message went straight to my inbox and I usually reply within 24 hours.'
+                    : `Your mail app should open with your message prefilled. You can also write directly to ${profile.email}.`}
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs text-[var(--text-muted)] block font-medium">
@@ -207,11 +297,24 @@ export const Contact: React.FC = () => {
                     className="w-full bg-[var(--bg-page)] border border-[var(--border-subtle)] focus:border-[var(--accent)] px-3 py-2.5 text-sm text-[var(--text-heading)] focus:outline-none rounded-none transition-colors"
                   >
                     <option value="Physical AI & Robotics">Physical AI &amp; Robotics</option>
-                    <option value="Build X Collaboration">Build X Collaboration</option>
+                    <option value="Build x Collaboration">Build x Collaboration</option>
                     <option value="Full-Time Role or Consulting">Full-Time Role or Consulting</option>
                     <option value="Open Source Hardware">Open Source Hardware</option>
                     <option value="Just Saying Hello">Just Saying Hello</option>
+                    <option value={CUSTOM_TOPIC_VALUE}>Other (Type your own)</option>
                   </select>
+                  {formData.topic === CUSTOM_TOPIC_VALUE && (
+                    <input
+                      type="text"
+                      required
+                      value={formData.customTopic}
+                      onChange={(e) => setFormData({ ...formData, customTopic: e.target.value })}
+                      placeholder="Type your topic..."
+                      aria-label="Custom topic"
+                      autoFocus
+                      className="w-full bg-[var(--bg-page)] border border-[var(--border-subtle)] focus:border-[var(--accent)] px-3 py-2.5 text-sm text-[var(--text-heading)] focus:outline-none rounded-none placeholder:text-[var(--text-dim)] transition-colors"
+                    />
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
@@ -223,17 +326,40 @@ export const Contact: React.FC = () => {
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me what you're building or how we can collaborate..."
+                    placeholder="What are you working on?"
                     className="w-full bg-[var(--bg-page)] border border-[var(--border-subtle)] focus:border-[var(--accent)] p-3 text-sm text-[var(--text-heading)] focus:outline-none rounded-none placeholder:text-[var(--text-dim)] resize-none transition-colors"
                   ></textarea>
                 </div>
 
+                {submitError && (
+                  <p role="alert" className="text-xs text-red-500 dark:text-red-400">
+                    {submitError}{' '}
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="underline hover:text-[var(--accent)]"
+                    >
+                      Email {profile.email} instead
+                    </a>
+                    .
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="cred-tactile-btn w-full py-3 font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 rounded-none cursor-pointer"
+                  disabled={submitting}
+                  className="cred-tactile-btn w-full py-3 font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 rounded-none cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Send Message</span>
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </form>
             )}

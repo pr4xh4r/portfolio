@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { sound } from '../utils/audio';
@@ -7,35 +7,17 @@ import { assetUrl } from '../utils/assetUrl';
 interface PhotoItem {
   id: string;
   src: string;
+  thumb: string;
 }
 
 const ALL_PHOTOS: PhotoItem[] = [
-  { id: 'a', src: '/photos/a.jpg' },
-  { id: 'b', src: '/photos/b.jpg' },
-  { id: 'c', src: '/photos/c.jpg' },
-  { id: 'd', src: '/photos/d.jpg' },
-  { id: 'e', src: '/photos/e.jpg' },
-  { id: 'f', src: '/photos/f.jpg' },
-  { id: 'g', src: '/photos/g.jpg' },
-  { id: 'h', src: '/photos/h.jpg' },
-  { id: 'i', src: '/photos/i.jpg' },
-  { id: 'j', src: '/photos/j.jpg' },
-  { id: 'k', src: '/photos/k.jpg' },
-  { id: 'l', src: '/photos/l.jpg' },
-  { id: 'm', src: '/photos/m.jpg' },
-  { id: 'n', src: '/photos/n.jpg' },
-  { id: 'o', src: '/photos/o.jpg' },
-  { id: 'p', src: '/photos/p.jpg' },
-  { id: 'q', src: '/photos/q.jpg' },
-  { id: 's', src: '/photos/s.jpg' },
-  { id: 't', src: '/photos/t.jpg' },
-  { id: 'u', src: '/photos/u.jpg' },
-  { id: 'v', src: '/photos/v.jpg' },
-  { id: 'w', src: '/photos/w.jpg' },
-  { id: 'x', src: '/photos/x.jpg' },
-  { id: 'y', src: '/photos/y.jpg' },
-  { id: 'z', src: '/photos/z.jpg' },
-];
+  'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+  'n', 'o', 'p', 'q', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+].map((id) => ({
+  id,
+  src: `/photos/${id}.jpg`,
+  thumb: `/photos/thumbs/${id}.webp`,
+}));
 
 const TOP_ROW_PHOTOS = ALL_PHOTOS.slice(0, 13);
 const BOTTOM_ROW_PHOTOS = ALL_PHOTOS.slice(13);
@@ -46,6 +28,21 @@ interface PhotoMarqueeProps {
 
 export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setIsInView(entries[0]?.isIntersecting ?? false);
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const handleOpenPhoto = (photoId: string) => {
     sound.playBlip(680, 0.03);
@@ -96,14 +93,14 @@ export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange })
       type="button"
       onClick={() => handleOpenPhoto(photo.id)}
       aria-label={`Open snapshot ${photo.id.toUpperCase()}`}
-      className="group relative overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] rounded-none cursor-pointer select-none transition-colors w-52 sm:w-64 md:w-72 aspect-[4/3] shrink-0"
+      className="group relative overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] rounded-none cursor-pointer select-none transition-colors w-44 sm:w-56 md:w-64 lg:w-72 aspect-[4/3] shrink-0 [contain:layout_paint]"
     >
       <img
-        src={assetUrl(photo.src)}
+        src={assetUrl(photo.thumb)}
         alt={`Snapshot ${photo.id.toUpperCase()}`}
         loading="lazy"
         decoding="async"
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
       />
     </button>
   );
@@ -115,7 +112,7 @@ export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange })
           direction === 'left' ? 'photo-marquee-left' : 'photo-marquee-right'
         }`}
         style={{
-          animationPlayState: selectedIndex !== null ? 'paused' : undefined,
+          animationPlayState: !isInView || selectedIndex !== null ? 'paused' : undefined,
         }}
       >
         {[0, 1].map((dupIdx) => (
@@ -132,7 +129,7 @@ export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange })
   );
 
   return (
-    <section id="photos" className="relative py-12 sm:py-16 w-full overflow-hidden">
+    <section ref={sectionRef} id="photos" className="relative py-12 sm:py-16 w-full overflow-hidden">
       {/* Section Header */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-left">
         <div className="flex items-center gap-4">
@@ -156,7 +153,7 @@ export const PhotoMarquee: React.FC<PhotoMarqueeProps> = ({ onModalOpenChange })
           <div
             role="dialog"
             aria-modal="true"
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/92 animate-in fade-in duration-150"
             onClick={handleCloseModal}
           >
             {/* Close Cross Button */}

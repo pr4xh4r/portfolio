@@ -3,10 +3,10 @@ import { Navbar } from './components/Navbar';
 import { PixelMosaicEdge } from './components/PixelNatureAccents';
 import { WorldBackdropLayer } from './components/WorldBackdropLayer';
 import { useTheme } from './context/theme';
-import { getWorldSequence } from './data/heroWorlds';
+import { WorldProvider } from './context/WorldContext';
+import { useWorldCycle } from './context/worldCycle';
 import { PORTFOLIO_DATA } from './data/portfolioData';
 import { stripBasePath, withBasePath } from './utils/assetUrl';
-import { BuildDetailPage } from './pages/BuildDetailPage';
 import {
   hardwareToBuild,
   projectToBuild,
@@ -15,6 +15,9 @@ import {
 
 const ThreeBackdrop = lazy(() =>
   import('./components/ThreeBackdrop').then((m) => ({ default: m.ThreeBackdrop }))
+);
+const BuildDetailPage = lazy(() =>
+  import('./pages/BuildDetailPage').then((m) => ({ default: m.BuildDetailPage }))
 );
 import { MissionRail } from './components/MissionRail';
 import { Hero } from './components/Hero';
@@ -27,6 +30,30 @@ import { PhotoMarquee } from './components/PhotoMarquee';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
+const HeroCanopy: React.FC = () => {
+  const { theme } = useTheme();
+  const { currentWorld, previousWorld } = useWorldCycle();
+  const themeMode = theme === 'dark' ? 'dark' : 'light';
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none select-none absolute inset-x-0 top-14 h-[360px] sm:h-[515px] md:h-[590px] lg:h-[635px] xl:h-[675px] overflow-hidden z-[1]"
+    >
+      <div className="relative w-full h-full">
+        <WorldBackdropLayer
+          variant="hero"
+          theme={themeMode}
+          currentWorld={currentWorld}
+          previousWorld={previousWorld}
+        />
+        <div className="absolute inset-0 z-[3] hero-nature-veil" />
+        <PixelMosaicEdge edge="bottom" className="absolute inset-x-0 bottom-0 z-[4]" />
+      </div>
+    </div>
+  );
+};
+
 const ALL_BUILDS: PortfolioBuild[] = [
   ...PORTFOLIO_DATA.hardware.map(hardwareToBuild),
   ...PORTFOLIO_DATA.projects.map(projectToBuild),
@@ -38,34 +65,9 @@ function getCurrentNormalizedPath(): string {
 }
 
 export function App() {
-  const { theme } = useTheme();
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
   const [route, setRoute] = useState<string>(getCurrentNormalizedPath);
-  const [loopState, setLoopState] = useState<{ prev: number | null; curr: number }>({
-    prev: null,
-    curr: 0,
-  });
   const mainRef = useRef<HTMLElement>(null);
-  const themeMode = theme === 'dark' ? 'dark' : 'light';
-  const worldSequence = getWorldSequence(themeMode);
-  const currentWorld = worldSequence[loopState.curr % worldSequence.length];
-  const previousWorld =
-    loopState.prev !== null ? worldSequence[loopState.prev % worldSequence.length] : null;
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const timerId = window.setInterval(() => {
-      if (document.hidden) return;
-      setLoopState((prev) => ({
-        prev: prev.curr,
-        curr: (prev.curr + 1) % 5,
-      }));
-    }, 7000);
-
-    return () => window.clearInterval(timerId);
-  }, []);
 
   useEffect(() => {
     const handlePopState = () => setRoute(getCurrentNormalizedPath());
@@ -171,70 +173,54 @@ export function App() {
   );
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] font-sans overflow-x-hidden selection:bg-[var(--accent-soft)] selection:text-[var(--accent)] transition-colors duration-200">
-      {/* Live 60fps Three.js 3D Flight Camera Starfield & Orbital Rings */}
-      <Suspense fallback={null}>
-        <ThreeBackdrop />
-      </Suspense>
+    <WorldProvider>
+      <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-body)] font-sans overflow-x-hidden selection:bg-[var(--accent-soft)] selection:text-[var(--accent)] transition-colors duration-200">
+        {/* Adaptive Three.js 3D Starfield */}
+        <Suspense fallback={null}>
+          <ThreeBackdrop />
+        </Suspense>
 
-      {/* Top Hero Canopy (hidden on /x/:id spec sheets) */}
-      {!selectedBuild && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-0 top-14 sm:h-[480px] md:h-[540px] lg:h-[620px] overflow-hidden z-[1]"
-        >
-          <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:h-full">
-            <WorldBackdropLayer
-              variant="hero"
-              theme={themeMode}
-              currentWorld={currentWorld}
-              previousWorld={previousWorld}
-            />
-            <div className="absolute inset-0 z-[3] hero-nature-veil" />
-            <PixelMosaicEdge edge="bottom" className="absolute inset-x-0 bottom-0 z-[4]" />
-          </div>
-        </div>
-      )}
+        {/* Top Hero Canopy (hidden on /x/:id spec sheets) */}
+        {!selectedBuild && <HeroCanopy />}
 
-      {/* Top Navigation */}
-      <Navbar
-        onWarpTo={handleWarpTo}
-        hidden={isPhotoOpen}
-      />
+        {/* Top Navigation */}
+        <Navbar
+          onWarpTo={handleWarpTo}
+          hidden={isPhotoOpen}
+        />
 
-      {/* Sticky Top Scroll Progress Hairline */}
-      <MissionRail hidden={isPhotoOpen} />
+        {/* Sticky Top Scroll Progress Hairline */}
+        <MissionRail hidden={isPhotoOpen} />
 
-      {/* Main Content Stream or Dedicated /x/:id Documentation Sheet */}
-      {selectedBuild ? (
-        <main className="relative z-10">
-          <BuildDetailPage
-            key={selectedBuild.id}
-            build={selectedBuild}
-            nextBuild={nextBuild}
-            onNavigate={navigate}
-          />
-        </main>
-      ) : (
-        <main ref={mainRef} className="relative z-10 flex flex-col space-y-14 sm:space-y-20 pt-16">
-          <Hero onWarpTo={handleWarpTo} />
-          <StatsBanner />
-          <About />
-          <Hardware onSelectBuild={handleOpenBuild} />
-          <Projects onSelectBuild={handleOpenBuild} />
-          <SkillsArsenal />
-          <PhotoMarquee onModalOpenChange={setIsPhotoOpen} />
-          <Contact />
-        </main>
-      )}
+        {/* Main Content Stream or Dedicated /x/:id Documentation Sheet */}
+        {selectedBuild ? (
+          <main className="relative z-10">
+            <Suspense fallback={null}>
+              <BuildDetailPage
+                key={selectedBuild.id}
+                build={selectedBuild}
+                nextBuild={nextBuild}
+                onNavigate={navigate}
+              />
+            </Suspense>
+          </main>
+        ) : (
+          <main ref={mainRef} className="relative z-10 flex flex-col space-y-14 sm:space-y-20 pt-16">
+            <Hero onWarpTo={handleWarpTo} />
+            <StatsBanner />
+            <About />
+            <Hardware onSelectBuild={handleOpenBuild} />
+            <Projects onSelectBuild={handleOpenBuild} />
+            <SkillsArsenal />
+            <PhotoMarquee onModalOpenChange={setIsPhotoOpen} />
+            <Contact />
+          </main>
+        )}
 
-      {/* Footer */}
-      <Footer
-        onWarpTo={handleWarpTo}
-        currentWorld={currentWorld}
-        previousWorld={previousWorld}
-      />
-    </div>
+        {/* Footer */}
+        <Footer onWarpTo={handleWarpTo} />
+      </div>
+    </WorldProvider>
   );
 }
 

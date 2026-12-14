@@ -41,12 +41,17 @@ export const PixelBorder: React.FC<PixelBorderProps> = ({
 
     const cardEl = container.parentElement;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const frameInterval = isCoarsePointer ? 42 : 30;
 
     let rafId = 0;
-    let isVisible = true;
+    let isVisible = false;
     let cells: BorderPixelCell[] = [];
     let width = 0;
     let height = 0;
+    let containerLeft = 0;
+    let containerTop = 0;
     let pointerX = -9999;
     let pointerY = -9999;
     let pointerActive = false;
@@ -66,10 +71,12 @@ export const PixelBorder: React.FC<PixelBorderProps> = ({
 
     const buildPerimeterGrid = () => {
       const rect = container.getBoundingClientRect();
+      containerLeft = rect.left;
+      containerTop = rect.top;
       width = Math.max(40, Math.floor(rect.width));
       height = Math.max(40, Math.floor(rect.height));
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -195,11 +202,11 @@ export const PixelBorder: React.FC<PixelBorderProps> = ({
 
     let lastFrameTime = 0;
     const tick = (now: number) => {
-      if (!isVisible) {
+      if (!isVisible || document.hidden) {
         rafId = 0;
         return;
       }
-      if (now - lastFrameTime >= 30) {
+      if (now - lastFrameTime >= frameInterval) {
         lastFrameTime = now;
         drawFrame(now);
       }
@@ -213,15 +220,20 @@ export const PixelBorder: React.FC<PixelBorderProps> = ({
         drawFrame(0);
         return;
       }
-      if (!rafId && isVisible) {
+      if (!rafId && isVisible && !document.hidden) {
         rafId = requestAnimationFrame(tick);
       }
     };
 
-    const onPointerMove = (e: PointerEvent) => {
+    const onPointerEnter = () => {
       const rect = container.getBoundingClientRect();
-      pointerX = e.clientX - rect.left;
-      pointerY = e.clientY - rect.top;
+      containerLeft = rect.left;
+      containerTop = rect.top;
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      pointerX = e.clientX - containerLeft;
+      pointerY = e.clientY - containerTop;
       pointerActive = true;
     };
 
@@ -230,7 +242,6 @@ export const PixelBorder: React.FC<PixelBorderProps> = ({
     };
 
     buildPerimeterGrid();
-    startLoop();
 
     const resizeObserver = new ResizeObserver(() => {
       buildPerimeterGrid();
@@ -247,22 +258,34 @@ export const PixelBorder: React.FC<PixelBorderProps> = ({
     );
     io.observe(container);
 
+    const onVisibilityChange = () => {
+      if (!document.hidden && isVisible) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     const themeObserver = new MutationObserver(() => {
       palette = getPalette();
       if (prefersReducedMotion) drawFrame(0);
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
-    cardEl?.addEventListener('pointermove', onPointerMove);
-    cardEl?.addEventListener('pointerleave', onPointerLeave);
+    if (supportsHover) {
+      cardEl?.addEventListener('pointerenter', onPointerEnter, { passive: true });
+      cardEl?.addEventListener('pointermove', onPointerMove, { passive: true });
+      cardEl?.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    }
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       themeObserver.disconnect();
-      cardEl?.removeEventListener('pointermove', onPointerMove);
-      cardEl?.removeEventListener('pointerleave', onPointerLeave);
+      if (supportsHover) {
+        cardEl?.removeEventListener('pointerenter', onPointerEnter);
+        cardEl?.removeEventListener('pointermove', onPointerMove);
+        cardEl?.removeEventListener('pointerleave', onPointerLeave);
+      }
     };
   }, [rings, step, pixelSize, phaseOffset]);
 

@@ -32,7 +32,11 @@ export const ThreeBackdrop: React.FC = () => {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    const isCompactViewport = window.innerWidth < 1024;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    renderer.setPixelRatio(
+      isCompactViewport || isCoarsePointer ? 1 : Math.min(window.devicePixelRatio || 1, 1.25)
+    );
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -63,7 +67,7 @@ export const ThreeBackdrop: React.FC = () => {
       new THREE.Vector3(0, 0.8, -42.0),
     ]);
 
-    const particleCount = 340;
+    const particleCount = isCompactViewport ? 180 : 340;
     const starPositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       starPositions[i * 3] = (Math.random() - 0.5) * 38;
@@ -85,7 +89,7 @@ export const ThreeBackdrop: React.FC = () => {
     const stars = new THREE.Points(starGeo, starMat);
     scene.add(stars);
 
-    const moteCount = 60;
+    const moteCount = isCompactViewport ? 32 : 60;
     const motePos = new Float32Array(moteCount * 3);
     for (let i = 0; i < moteCount; i++) {
       motePos[i * 3] = (Math.random() - 0.5) * 30;
@@ -110,9 +114,11 @@ export const ThreeBackdrop: React.FC = () => {
     let docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     let targetScroll = Math.min(1, Math.max(0, window.scrollY / docHeight));
     let smoothScroll = targetScroll;
+    let activeScrollUntil = 0;
 
     const updateTargetScroll = () => {
       targetScroll = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      activeScrollUntil = performance.now() + 650;
     };
 
     const onResize = () => {
@@ -148,8 +154,16 @@ export const ThreeBackdrop: React.FC = () => {
     const animate = (now: number) => {
       rafId = requestAnimationFrame(animate);
       if (document.hidden) return;
-      // Smoothly cap to ~45fps for minimal GPU load while preserving motion
-      if (now - lastRender < 22) return;
+      // Boost smoothly during active scroll; stay ultra-light when idle (especially on mobile/tablet)
+      const isScrolling = now < activeScrollUntil || Math.abs(targetScroll - smoothScroll) > 0.002;
+      const frameInterval = isCompactViewport
+        ? isScrolling
+          ? 22
+          : 66
+        : isScrolling
+          ? 16
+          : 48;
+      if (now - lastRender < frameInterval) return;
       lastRender = now;
 
       const t = (now - startTime) * 0.001;

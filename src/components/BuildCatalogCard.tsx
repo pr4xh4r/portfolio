@@ -10,7 +10,6 @@ export interface BuildCatalogCardProps {
   status: string;
   tagline: string;
   description: string;
-  cardCommand: string;
   externalUrl?: string;
   actionLabel: string;
   onOpenDetails: (id: string) => void;
@@ -23,7 +22,6 @@ export const BuildCatalogCard: React.FC<BuildCatalogCardProps> = ({
   status,
   tagline,
   description,
-  cardCommand,
   externalUrl,
   actionLabel,
   onOpenDetails,
@@ -68,42 +66,36 @@ export const BuildCatalogCard: React.FC<BuildCatalogCardProps> = ({
       </div>
 
       {/* Clean Footer Strip */}
-      <div className="pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 text-xs">
-        <code className="font-mono text-[11px] text-[var(--text-muted)] truncate">
-          {cardCommand}
-        </code>
-
-        <div className="flex items-center gap-3 shrink-0">
-          {externalUrl ? (
-            <a
-              href={externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--text-heading)] transition-colors"
-            >
-              <span>{actionLabel}</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
-          ) : (
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-dim)]">
-              <Lock className="w-3 h-3" />
-              <span>Private</span>
-            </span>
-          )}
+      <div className="pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-start gap-4 text-xs">
+        {externalUrl ? (
           <a
-            href={detailHref}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onOpenDetails(id);
-            }}
-            className="inline-flex items-center gap-1 font-semibold text-[var(--text-heading)] group-hover:text-[var(--accent)] transition-colors"
+            href={externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--text-heading)] transition-colors"
           >
-            <span>Specs</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            <span>{actionLabel}</span>
+            <ArrowUpRight className="w-3 h-3" />
           </a>
-        </div>
+        ) : (
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-dim)]">
+            <Lock className="w-3 h-3" />
+            <span>Private</span>
+          </span>
+        )}
+        <a
+          href={detailHref}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onOpenDetails(id);
+          }}
+          className="inline-flex items-center gap-1 font-semibold text-[var(--text-heading)] group-hover:text-[var(--accent)] transition-colors"
+        >
+          <span>Details</span>
+          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+        </a>
       </div>
     </article>
   );

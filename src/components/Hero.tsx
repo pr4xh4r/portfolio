@@ -86,7 +86,7 @@ export const Hero: React.FC<HeroProps> = ({ onWarpTo }) => {
   };
 
   return (
-    <section id="hero" className="relative w-full min-h-[84vh] flex flex-col justify-center overflow-hidden pt-10 sm:pt-14 pb-12">
+    <section id="hero" className="relative w-full min-h-[78dvh] sm:min-h-[84vh] flex flex-col justify-center overflow-hidden pt-8 sm:pt-14 pb-8 sm:pb-12">
       {/* Centered Stacked Hero: Portrait on Top | Centered Info Below */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-6xl w-full mx-auto">
         <div className="flex flex-col items-center text-center gap-8 sm:gap-10">
@@ -117,8 +117,8 @@ export const Hero: React.FC<HeroProps> = ({ onWarpTo }) => {
               </h1>
 
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-none bg-[var(--bg-elevated)] border border-[var(--accent-border)] text-[var(--accent)] text-xs font-semibold">
-                <img src={assetUrl('/buildx_logo.png')} alt="Build X" className="w-3.5 h-3.5 object-contain" />
-                <span>Founder at Build X</span>
+                <img src={assetUrl('/buildx_logo.png')} alt="Build x" className="w-3.5 h-3.5 object-contain" />
+                <span>Founder at Build x</span>
               </div>
 
               <p className="text-xs sm:text-sm text-[var(--text-dim)] max-w-xs sm:max-w-md lg:max-w-lg leading-relaxed pt-0.5">

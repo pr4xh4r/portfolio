@@ -40,7 +40,6 @@ export interface Project {
   status: string;
   year: string;
   cardMeta: string;
-  cardCommand: string;
   description: string;
   longDescription: string;
   tags: string[];
@@ -65,7 +64,6 @@ export interface HardwareItem {
   category: string;
   status: string;
   cardMeta: string;
-  cardCommand: string;
   description: string;
   longDescription: string;
   tags: string[];
@@ -98,8 +96,8 @@ export const PORTFOLIO_DATA = {
   profile: {
     name: 'pr4xh4r',
     handle: 'pr4xh4r',
-    tagline: 'Physical AI Developer · Founder of Build X',
-    bio: 'Physical AI developer and founder of Build X. Building edge AI pipelines, computer vision systems, and autonomous robotics hardware.',
+    tagline: 'Physical AI Developer · Founder of Build x',
+    bio: 'Physical AI developer and founder of Build x. Building edge AI pipelines, computer vision systems, and autonomous robotics hardware.',
     location: 'India (Remote)',
     status: 'AVAILABLE FOR COLLABORATION',
     github: 'https://github.com/pr4xh4r',
@@ -228,7 +226,6 @@ export const PORTFOLIO_DATA = {
       status: 'Open Source',
       year: '2026',
       cardMeta: 'CLI · Python 3.8+ · MIT',
-      cardCommand: '$ agyp next',
       description:
         'Switch Google Antigravity CLI profiles from one terminal menu, track 5-hour and weekly Gemini and Claude quotas side by side, and isolate credentials across accounts.',
       longDescription:
@@ -243,13 +240,13 @@ export const PORTFOLIO_DATA = {
         { label: 'License', value: 'MIT' },
       ],
       highlights: [
-        'Built purely on the Python 3.8+ standard library with zero external pip dependencies.',
+        'Uses only the Python 3.8+ standard library with no external pip dependencies.',
         'Reads 4-column Gemini (5h / Wk) and Claude (5h / Wk) quota windows with live reset countdowns.',
         'Encrypts credentials per profile in Credential Manager, macOS Keychain, or Secret Service with headless fallback.',
-        'Runs isolated incognito sessions, unified shared sessions, or pinned project sessions concurrently.',
+        'Runs isolated incognito sessions, shared config sessions, or pinned project sessions at the same time.',
       ],
       pipelineTitle: 'Execution Flow',
-      pipelineSubtitle: 'Zero-dependency Python CLI built directly around Antigravity credentials.',
+      pipelineSubtitle: 'Python stdlib CLI built around Antigravity credentials, with no third-party packages.',
       pipelineSteps: [
         {
           step: '01',
@@ -264,7 +261,7 @@ export const PORTFOLIO_DATA = {
         {
           step: '03',
           title: 'Profile Isolation Modes',
-          detail: 'Runs isolated incognito sessions, unified config sharing, or pinned project directories concurrently.',
+          detail: 'Supports isolated incognito runs, shared config mode, or pinned project directories side by side.',
         },
       ],
       quickCommand: 'git clone https://github.com/pr4xh4r/agyp && cd agyp && bash install.sh',
@@ -337,7 +334,6 @@ export const PORTFOLIO_DATA = {
       status: 'Private',
       year: '2026',
       cardMeta: 'SaaS · Next.js 16 · Hono',
-      cardCommand: 'CCXT + BullMQ sync',
       description:
         'Track spot and derivatives positions across exchanges using read-only API keys, log trades on candlestick charts, and trigger Telegram alerts without trade execution.',
       longDescription:
@@ -351,28 +347,28 @@ export const PORTFOLIO_DATA = {
         { label: 'Exchange Sync', value: 'CCXT Read-Only' },
       ],
       highlights: [
-        'Monorepo workspace isolating web, admin, API, workers, and shared domain packages.',
-        'Read-only exchange syncing via CCXT queued across resilient BullMQ workers.',
+        'Monorepo separating web, admin, API, workers, and shared domain packages.',
+        'Read-only exchange syncing via CCXT queued on BullMQ background workers.',
         'Interactive candlestick charts, trade journal tagging, and automated Telegram alerts via Grammy.',
-        'Strictly non-custodial design requiring zero withdrawal or trade execution permissions.',
+        'Non-custodial by design: never asks for withdrawal or trade execution permissions.',
       ],
       pipelineTitle: 'Sync & Alert Pipeline',
-      pipelineSubtitle: 'Queued non-custodial polling and real-time notification routing.',
+      pipelineSubtitle: 'Queued read-only polling and Telegram alert routing.',
       pipelineSteps: [
         {
           step: '01',
           title: 'Read-Only Exchange Sync',
-          detail: 'BullMQ workers poll exchange balances and fill histories cleanly using scoped read keys.',
+          detail: 'BullMQ workers poll exchange balances and fill histories using scoped read-only keys.',
         },
         {
           step: '02',
           title: 'Journal & Chart Analytics',
-          detail: 'Trades persist into PostgreSQL via Drizzle and plot entry/exit markers on candlestick views.',
+          detail: 'Saves trades to PostgreSQL via Drizzle and plots entry/exit markers on candlestick charts.',
         },
         {
           step: '03',
           title: 'Telegram Price Alerts',
-          detail: 'Rule evaluator triggers instant Telegram notifications through Grammy workers.',
+          detail: 'Alert rules send Telegram notifications through Grammy workers.',
         },
       ],
       simple: {
@@ -386,13 +382,13 @@ export const PORTFOLIO_DATA = {
           { label: 'Status', value: 'Private Beta' },
         ],
         benefits: [
-          'Zero risk to funds: exchange keys never allow withdrawals or placing trades.',
+          'Funds stay untouched: exchange keys never allow withdrawals or placing trades.',
           'Review every past buy and sell directly on interactive charts alongside your notes.',
           'Set custom price or portfolio alerts delivered straight to your Telegram chat.',
-          'Track multiple exchange accounts inside one unified dashboard.',
+          'Track multiple exchange accounts from one dashboard.',
         ],
         stepsTitle: '3 Simple Steps',
-        stepsSubtitle: 'Safe monitoring without giving away trade permissions.',
+        stepsSubtitle: 'Keep an eye on positions without handing over trade access.',
         steps: [
           {
             step: '01',
@@ -407,7 +403,7 @@ export const PORTFOLIO_DATA = {
           {
             step: '03',
             title: 'Receive instant alerts',
-            detail: 'Get timely Telegram messages whenever market conditions match your rules.',
+            detail: 'Get Telegram alerts whenever market conditions match your rules.',
           },
         ],
         ctaHint: 'Currently private. Reach out via Contact if you would like a walkthrough or technical demo.',
@@ -422,7 +418,6 @@ export const PORTFOLIO_DATA = {
       status: 'Public Release',
       year: '2026',
       cardMeta: 'App · AES-256-GCM · TDLib',
-      cardCommand: '127.0.0.1 range stream',
       description:
         'Encrypt files locally with AES-256-GCM and stream audio or video directly through an in-app localhost proxy while storing encrypted chunks in your own Telegram account.',
       longDescription:
@@ -440,10 +435,10 @@ export const PORTFOLIO_DATA = {
         'Encrypts files in fixed chunks on device using AES-256-GCM with keys derived via Argon2id.',
         'Wraps master keys inside iOS Keychain, Android Keystore, or desktop OS secret storage.',
         'Decodes HTTP byte ranges through a local 127.0.0.1 proxy so video seeks without plaintext temp files.',
-        'Rebuilds the encrypted vault index cleanly across fresh devices without third-party servers.',
+        'Rebuilds the encrypted vault index on new devices without any third-party servers.',
       ],
-      pipelineTitle: 'Zero-Knowledge Stream Path',
-      pipelineSubtitle: 'All encryption and range decryption stay strictly on your device.',
+      pipelineTitle: 'Local Encryption & Stream Path',
+      pipelineSubtitle: 'All encryption and chunk decryption happen on your device.',
       pipelineSteps: [
         {
           step: '01',
@@ -478,7 +473,7 @@ export const PORTFOLIO_DATA = {
           'Move to a new phone anytime: log in with Telegram and your password to see all your files again.',
         ],
         stepsTitle: 'How Filo Works',
-        stepsSubtitle: 'Simple private storage with zero third-party cloud accounts.',
+        stepsSubtitle: 'Encrypted storage on your own Telegram, no third-party cloud needed.',
         steps: [
           {
             step: '01',
@@ -508,11 +503,10 @@ export const PORTFOLIO_DATA = {
       status: 'Private',
       year: '2026',
       cardMeta: 'Mini App · React 19 · Socket.IO',
-      cardCommand: '7 live 1v1 game modes',
       description:
         'Challenge players inside a Telegram Mini App across Chess, Ludo, Connect Four, Tic Tac Toe, Rock Paper Scissors, Coin Flip, and Dice Duel with server-checked moves.',
       longDescription:
-        'React 19 + TypeScript client paired with a Node.js + Socket.IO server backed by Redis pub/sub adapter and MongoDB. Enforces authoritative game state, matchmaking, Telegram initData verification, and Star settlement behind Caddy.',
+        'React 19 + TypeScript client paired with a Node.js + Socket.IO server backed by Redis pub/sub and MongoDB. Handles server-side game rules, matchmaking, Telegram initData verification, and Star settlement behind Caddy.',
       tags: ['React 19', 'TypeScript', 'Node.js', 'Socket.IO', 'Redis', 'MongoDB'],
       actionLabel: 'Private',
       specs: [
@@ -522,13 +516,13 @@ export const PORTFOLIO_DATA = {
         { label: 'Auth', value: 'Telegram initData' },
       ],
       highlights: [
-        'Server-authoritative rule engines validating Chess (chess.js), Ludo, and board moves to block tampering.',
+        'Server-side rule checks for Chess (chess.js), Ludo, and board moves to prevent client tampering.',
         'Horizontal multi-instance Socket.IO fan-out via @socket.io/redis-adapter with per-user rate limits.',
         'Cryptographic Telegram Mini App initData authentication and Star invoice settlement.',
         'Supports instant room invite links inside any Telegram group or DM.',
       ],
       pipelineTitle: 'Match & Auth Flow',
-      pipelineSubtitle: 'Server-verified multiplayer state without native app installs.',
+      pipelineSubtitle: 'Multiplayer matches running inside Telegram, checked on the server.',
       pipelineSteps: [
         {
           step: '01',
@@ -542,14 +536,14 @@ export const PORTFOLIO_DATA = {
         },
         {
           step: '03',
-          title: 'Authoritative Settlement',
-          detail: 'Backend verifies winning state and logs match outcomes cleanly to MongoDB.',
+          title: 'Match Settlement',
+          detail: 'Backend verifies the winner and saves match results to MongoDB.',
         },
       ],
       simple: {
         tagline: 'Play live 1v1 board and arcade games with friends right inside Telegram',
         description:
-          'Wagr brings seven classic head-to-head games including Chess, Ludo, and Connect Four straight into Telegram chats with zero extra downloads and fair, server-checked rules.',
+          'Wagr brings seven classic head-to-head games including Chess, Ludo, and Connect Four straight into Telegram chats, with no extra downloads and server-checked rules.',
         specs: [
           { label: 'Runs Inside', value: 'Telegram App' },
           { label: 'Game Modes', value: '7 classic 1v1 games' },
@@ -560,7 +554,7 @@ export const PORTFOLIO_DATA = {
           'Jump straight into a match from a Telegram chat invite link without installing anything.',
           'Includes Chess, Ludo, Connect Four, Tic Tac Toe, Rock Paper Scissors, Coin Flip, and Dice.',
           'Every move is verified by the game server so nobody can cheat mid-match.',
-          'Fast live turns keep desktop and mobile friends synced seamlessly.',
+          'Fast live turns keep desktop and mobile players in sync.',
         ],
         stepsTitle: '3 Simple Steps',
         stepsSubtitle: 'Invite a friend and play live inside any chat.',
@@ -594,11 +588,10 @@ export const PORTFOLIO_DATA = {
       category: 'Farm Rover',
       status: 'Open Source',
       cardMeta: 'Rover · Blender CAD · NIR + LiDAR',
-      cardCommand: 'Disease map + spot spray',
       description:
         'A 30 x 40 cm rover built for Smart India Hackathon (Team Vivant) combining RGB vision, NIR spectroscopy, and LiDAR to spot wheat rust and spray only affected crops.',
       longDescription:
-        'Modeled custom 30 x 40 cm chassis geometry in Blender and integrated optical imaging, Near-Infrared vegetation indexing, and LiDAR ranging to map row infections and actuate precision spot spraying.',
+        'Modeled a custom 30 x 40 cm chassis in Blender and combined RGB cameras, Near-Infrared (NIR) sensing, and LiDAR ranging to map row infections and trigger spot spraying.',
       tags: ['Blender CAD', 'NIR + LiDAR', 'Computer Vision', 'Sprayer Arm'],
       logUrl: 'https://github.com/pr4xh4r/Krishi-Mitra',
       actionLabel: 'GitHub',
@@ -612,7 +605,7 @@ export const PORTFOLIO_DATA = {
         'Custom 30 x 40 cm rover chassis designed in Blender to navigate narrow agricultural rows.',
         'Pairs standard leaf imaging with Near-Infrared (NIR) plant stress readings to detect disease early.',
         'Logs infected coordinates onto field maps so farmers skip manual full-row passes.',
-        'Fires the sprayer nozzle selectively on infected plants to slash chemical pesticide waste.',
+        'Triggers the sprayer nozzle only over infected plants to cut down pesticide waste.',
       ],
       pipelineTitle: 'Rover Sensing & Spray Loop',
       pipelineSubtitle: 'Field navigation paired with real-time leaf health verification.',
@@ -620,12 +613,12 @@ export const PORTFOLIO_DATA = {
         {
           step: '01',
           title: 'Row Navigation (LiDAR)',
-          detail: 'LiDAR distance sweeping keeps the 30 x 40 cm chassis centered cleanly between crop lanes.',
+          detail: 'LiDAR distance sweeps keep the 30 x 40 cm chassis centered between crop lanes.',
         },
         {
           step: '02',
           title: 'Stress & Disease Vision',
-          detail: 'Camera and NIR sensor identify early leaf anomalies such as wheat rust spots.',
+          detail: 'Camera and NIR sensor catch early signs of disease like wheat rust spots.',
         },
         {
           step: '03',
@@ -650,12 +643,12 @@ export const PORTFOLIO_DATA = {
           'Compact wheelbase fits naturally between crop rows without crushing stalks.',
         ],
         stepsTitle: '3 Simple Steps',
-        stepsSubtitle: 'Automated crop scouting without heavy farm machinery.',
+        stepsSubtitle: 'A small rover built for checking crops between rows.',
         steps: [
           {
             step: '01',
             title: 'Drives between rows',
-            detail: 'Distance sensors guide the rover straight along plant lanes cleanly.',
+            detail: 'Distance sensors keep the rover tracking straight between plant rows.',
           },
           {
             step: '02',
@@ -677,7 +670,6 @@ export const PORTFOLIO_DATA = {
       category: 'Offline Pi 4 Robot',
       status: 'Open Source',
       cardMeta: 'Pi 4 · TinyLlama · Vosk + OpenCV',
-      cardCommand: 'Offline PDF voice QA',
       description:
         'A Raspberry Pi 4 teaching robot that works without Wi-Fi. Say "EMO" to ask textbook PDF questions via TinyLlama and Vosk, recognize faces, avoid walls, and drive an LCD eye display.',
       longDescription:
@@ -692,10 +684,10 @@ export const PORTFOLIO_DATA = {
         { label: 'Hardware IO', value: 'ST7565 LCD + Ultrasonic' },
       ],
       highlights: [
-        'Runs local wake-word, speech-to-text (Vosk), and TinyLlama RAG over textbooks with zero Wi-Fi.',
+        'Runs wake-word detection, Vosk speech-to-text, and TinyLlama RAG over textbooks with no Wi-Fi required.',
         'Indexes student PDF books inside ChromaDB for accurate offline curriculum Q&A.',
         'Enrolls and greets recognized student faces via OpenCV camera capture.',
-        'Expresses mood and listening states smoothly on a 128x64 ST7565 monochrome LCD.',
+        'Shows eye expressions and listening states on a 128x64 ST7565 monochrome LCD.',
       ],
       pipelineTitle: 'Offline Edge AI Pipeline',
       pipelineSubtitle: 'All voice, document search, and face tracking execute directly on the Pi 4.',
@@ -727,7 +719,7 @@ export const PORTFOLIO_DATA = {
           { label: 'Controls', value: 'Voice + Telegram bot' },
         ],
         benefits: [
-          'Works anywhere in rural or offline classrooms with zero Wi-Fi or cloud subscriptions.',
+          'Works in rural or offline classrooms with no Wi-Fi or cloud subscriptions needed.',
           'Reads and remembers school PDFs locally so answers stay tied to real study material.',
           'Recognizes familiar faces on camera and shows friendly animated eye expressions.',
           'Uses distance sensors to stop safely before hitting walls or table edges.',
@@ -747,7 +739,7 @@ export const PORTFOLIO_DATA = {
           },
           {
             step: '03',
-            title: 'Responds cleanly',
+            title: 'Answers out loud',
             detail: 'Replies out loud while blinking friendly robot eyes on the front LCD display.',
           },
         ],
@@ -760,11 +752,10 @@ export const PORTFOLIO_DATA = {
       category: 'Pi 3 Robot Car',
       status: 'Open Source',
       cardMeta: 'Pi 3 · OpenCV + PID · MQTT',
-      cardCommand: 'Autonomous + web drive',
       description:
         'A 4-wheel Raspberry Pi 3 car driven by L298N motor boards and a Pi Camera that tracks lanes with PID, halts at red lights or obstacles, parks on green markers, and supports web/Telegram/MQTT control.',
       longDescription:
-        'Integrates an OpenCV vision pipeline for lane centroid tracking + HSV color classification (red stop lights, green park zones), continuous ultrasonic braking, and a trio of manual remote stacks (local Flask hotspot UI, Telegram commands, and MQTT telemetry).',
+        'Combines an OpenCV lane-tracking pipeline and HSV color detection (red stop lights, green park zones) with ultrasonic braking and three manual control options: a local Flask hotspot UI, Telegram commands, and MQTT.',
       tags: ['Raspberry Pi 3', 'OpenCV + PID', 'L298N', 'Flask + SocketIO', 'MQTT'],
       logUrl: 'https://github.com/pr4xh4r/SmartCar',
       actionLabel: 'GitHub',
@@ -775,10 +766,10 @@ export const PORTFOLIO_DATA = {
         { label: 'Remote Apps', value: 'Flask, Telegram, MQTT' },
       ],
       highlights: [
-        'Smooth closed-loop PID steering keeps wheels centered across tight black tape curves.',
+        'Closed-loop PID steering keeps the car centered through tight black-tape turns.',
         'Color classifier halts automatically on red traffic signals and triggers auto-parking on green zones.',
-        'Hardware obstacle distance guard overrides throttle cleanly before collision.',
-        'Switch seamlessly between autonomous driving and manual control via hotspot web UI, Telegram, or MQTT.',
+        'Ultrasonic distance check cuts throttle before hitting an obstacle.',
+        'Switch between autonomous driving and manual control over hotspot web UI, Telegram, or MQTT.',
       ],
       pipelineTitle: 'Autonomous & Remote Pipeline',
       pipelineSubtitle: 'Real-time Pi Camera vision loop paired with manual override channels.',
@@ -791,18 +782,18 @@ export const PORTFOLIO_DATA = {
         {
           step: '02',
           title: 'Traffic & Obstacle Safety',
-          detail: 'Halts motors cleanly whenever red LEDs, green markers, or close obstacles appear.',
+          detail: 'Stops the motors whenever red signals, green park markers, or close obstacles appear.',
         },
         {
           step: '03',
           title: '3 Remote Interfaces',
-          detail: 'Streamlines drive commands from local Flask hotspot pages, Telegram, or MQTT.',
+          detail: 'Takes drive commands from a local Flask hotspot page, Telegram bot, or MQTT topic.',
         },
       ],
       simple: {
         tagline: 'Self-driving mini car that follows tracks, obeys lights, and steers from your phone',
         description:
-          'SmartCar uses a mini camera and ultrasonic sensor to follow painted tracks smoothly, stop cleanly at red lights and obstacles, park itself on green spots, or switch to manual driving right from a phone browser.',
+          'SmartCar uses a mini camera and ultrasonic sensor to follow painted tracks, stop at red lights and obstacles, park itself on green spots, or switch to manual driving from a phone browser.',
         specs: [
           { label: 'Drive Modes', value: 'Self-driving & Manual' },
           { label: 'Traffic Logic', value: 'Red stop, green auto-park' },
@@ -810,7 +801,7 @@ export const PORTFOLIO_DATA = {
           { label: 'Remote App', value: 'Phone Wi-Fi or Telegram' },
         ],
         benefits: [
-          'Stays centered smoothly around curves using continuous camera feedback.',
+          'Holds its lane around curves using continuous camera feedback.',
           'Automatically stops at red traffic lights and slows down safely before obstacles.',
           'Steers into designated green parking spots autonomously.',
           'Lets anyone take manual wheel control instantly from a simple phone browser.',
@@ -820,8 +811,8 @@ export const PORTFOLIO_DATA = {
         steps: [
           {
             step: '01',
-            title: 'Follows roads smoothly',
-            detail: 'Front camera watches black track lines and steers cleanly around turns.',
+            title: 'Follows track lines',
+            detail: 'Front camera reads black track lines and steers around turns.',
           },
           {
             step: '02',
@@ -843,9 +834,8 @@ export const PORTFOLIO_DATA = {
       category: 'Parking Prototype',
       status: 'Open Source',
       cardMeta: 'YOLOv8 + Arduino · HC-SR04',
-      cardCommand: 'Socket.IO live bay map',
       description:
-        'A scale smart parking prototype blending an Arduino Uno with per-bay HC-SR04 sensors, an overhead Pi Camera running YOLOv8 + OpenCV OCR, a 128x64 SPI LCD, LEDs, and Socket.IO updates.',
+        'A scale smart parking prototype pairing an Arduino Uno and per-bay HC-SR04 sensors with an overhead Pi Camera running YOLOv8 + OpenCV OCR, a 128x64 SPI LCD, LEDs, and Socket.IO updates.',
       longDescription:
         'Cross-checks ultrasonic range state from Arduino bay sensors against overhead Raspberry Pi YOLOv8 detections to eliminate false empties, drives live gate indicators and SPI LCD counts, and pushes updates over Socket.IO.',
       tags: ['YOLOv8', 'Raspberry Pi + Arduino', 'HC-SR04', 'OpenCV + OCR', 'Socket.IO'],
@@ -859,12 +849,12 @@ export const PORTFOLIO_DATA = {
       ],
       highlights: [
         'Dual-verifies every parking slot with both ultrasonic distance pulses and overhead YOLOv8 detections.',
-        'Updates a 128x64 entrance SPI LCD, per-bay status LEDs, and buzzer alerts instantaneously.',
+        'Updates a 128x64 entrance SPI LCD, per-bay status LEDs, and buzzer alerts right away.',
         'Supports OpenCV OCR badge/plate checks inside the camera monitoring feed.',
-        'Streams bay occupancy changes cleanly in real time to web dashboards via Socket.IO.',
+        'Streams bay occupancy changes to web dashboards in real time over Socket.IO.',
       ],
       pipelineTitle: 'Sensor Fusion Pipeline',
-      pipelineSubtitle: 'Reliable occupancy verification without single-sensor blind spots.',
+      pipelineSubtitle: 'Double-checked bay detection using both overhead vision and slot ultrasonics.',
       pipelineSteps: [
         {
           step: '01',
@@ -894,7 +884,7 @@ export const PORTFOLIO_DATA = {
         ],
         benefits: [
           'Never miscounts an empty slot: checks every bay with both overhead video and ultrasonic sound.',
-          'Shows open bay count cleanly on a front entrance screen so drivers know before turning in.',
+          'Shows open bay counts on a front entrance screen so drivers know before turning in.',
           'Lights green or red LEDs above individual spaces plus alerts if the lot is full.',
           'Streams live empty/full changes straight to a browser status map.',
         ],
@@ -904,7 +894,7 @@ export const PORTFOLIO_DATA = {
           {
             step: '01',
             title: 'Sensors detect arrival',
-            detail: 'As a car pulls into a bay, the distance sensor flips that bay LED cleanly.',
+            detail: 'As a car pulls into a bay, the distance sensor flips that stall LED on.',
           },
           {
             step: '02',

@@ -17,14 +17,22 @@ export const Tilt3D: React.FC<Tilt3DProps> = ({
   scale = 1.01,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const rafRef = useRef<number>(0);
+
+  const handlePointerEnter = () => {
+    if (cardRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     const el = cardRef.current;
     if (!el) return;
 
-    const rect = el.getBoundingClientRect();
+    const rect = rectRef.current ?? el.getBoundingClientRect();
+    rectRef.current = rect;
     const px = (e.clientX - rect.left) / Math.max(1, rect.width);
     const py = (e.clientY - rect.top) / Math.max(1, rect.height);
     const rx = (0.5 - py) * 2 * Math.min(maxTilt, 3);
@@ -39,6 +47,7 @@ export const Tilt3D: React.FC<Tilt3DProps> = ({
   };
 
   const handlePointerLeave = () => {
+    rectRef.current = null;
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     rafRef.current = requestAnimationFrame(() => {
       if (cardRef.current) {
@@ -50,6 +59,7 @@ export const Tilt3D: React.FC<Tilt3DProps> = ({
   return (
     <div
       ref={cardRef}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={`relative transition-transform duration-200 ease-out motion-reduce:!transform-none ${className}`}

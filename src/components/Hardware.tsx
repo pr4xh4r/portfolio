@@ -30,7 +30,6 @@ export const Hardware: React.FC<HardwareProps> = ({ onSelectBuild }) => {
             status={item.status}
             tagline={item.tagline}
             description={item.description}
-            cardCommand={item.cardCommand}
             externalUrl={item.logUrl || undefined}
             actionLabel={item.actionLabel}
             onOpenDetails={onSelectBuild}
